@@ -47,6 +47,7 @@
       "blocks": {
         "section_card_AeWwxY": {
           "type": "section_card",
+          "name": "Card Demo Carousel",
           "settings": {
             "image": "shopify://shop_images/Demo_Carousel.png",
             "title_en": "Product Carousel",
