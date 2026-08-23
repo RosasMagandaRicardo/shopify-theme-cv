@@ -1,22 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "demo_countdown": {
+      "type": "demo-countdown-banner",
+      "settings": {
+        "heading_en": "Flash sale ends in",
+        "heading_es": "La oferta termina en",
+        "end_date": "2026-12-31T23:59:59",
+        "button_label_en": "Shop sale",
+        "button_label_es": "Ver oferta",
+        "button_link": "shopify://collections/all",
+        "sticky": false,
+        "dismissible": true,
+        "hide_on_end": true,
+        "color_scheme": "",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
     "portfolio_home": {
       "type": "portfolio-home",
       "settings": {
+        "badge": "Shopify Theme Developer",
+        "heading_en": "Custom Shopify Sections Demo",
+        "heading_es": "Demo de secciones Shopify custom",
+        "text_en": "A live portfolio store showcasing 8 custom theme sections with bilingual documentation, rich schemas, and e-commerce best practices.",
+        "text_es": "Tienda demo en vivo con 8 secciones custom, documentación bilingüe, schemas ricos y buenas prácticas de e-commerce.",
         "catalog_link": "shopify://pages/sections",
         "shop_link": "shopify://collections/all",
-        "about_link": "shopify://pages/about"
+        "about_link": "shopify://pages/about",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 36
       }
     },
     "section_catalog": {
       "type": "section-catalog",
-      "settings": {}
-    },
-    "demo_countdown": {
-      "type": "demo-countdown-banner",
+      "blocks": {
+        "section_card_AeWwxY": {
+          "type": "section_card",
+          "settings": {
+            "image": "shopify://shop_images/Demo_Carousel.png",
+            "title_en": "Product Carousel",
+            "title_es": "Carrusel de Productos",
+            "description_en": "See the collection of products assign to a carousel",
+            "description_es": "Puedes ver los productos asignados a una colección en un carrusel",
+            "tags": "marketing",
+            "demo_link": "shopify://pages/demo-carousel"
+          }
+        }
+      },
+      "block_order": [
+        "section_card_AeWwxY"
+      ],
       "settings": {
-        "sticky": false,
-        "button_link": "shopify://collections/all"
+        "title_en": "Custom sections catalog",
+        "title_es": "Catálogo de secciones custom",
+        "subtitle_en": "Explore interactive Shopify theme sections with live demos and documentation.",
+        "subtitle_es": "Explora secciones custom de Shopify con demos en vivo y documentación.",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     }
   },
