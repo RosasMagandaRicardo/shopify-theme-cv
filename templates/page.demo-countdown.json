@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "End date",
+            "name_es": "Fecha de fin",
+            "description_en": "ISO datetime string for countdown target. Example: 2026-12-31T23:59:59",
+            "description_es": "String datetime ISO para el countdown. Ejemplo: 2026-12-31T23:59:59",
+            "default_value": "2026-12-31T23:59:59"
+          }
+        },
+        "s2": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Dismissible",
+            "name_es": "Cerrable",
+            "description_en": "Allows users to dismiss the banner. State stored in sessionStorage.",
+            "description_es": "Permite cerrar el banner. Estado guardado en sessionStorage.",
+            "default_value": "true"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Client-side countdown with 1-second interval updates. Optional sticky positioning and auto-hide when timer reaches zero.</p>",
+            "content_es": "<p>Countdown client-side con actualizaciones cada segundo. Sticky opcional y auto-ocultar al llegar a cero.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "t1"],
+      "settings": {
+        "badge": "Section 07",
+        "title_en": "Countdown Banner",
+        "title_es": "Banner countdown",
+        "subtitle_en": "Urgency banner with live countdown timer, CTA, and dismiss option.",
+        "subtitle_es": "Banner de urgencia con countdown en vivo, CTA y opción de cerrar.",
+        "use_cases_en": "Flash sales | Launch events | Limited offers",
+        "use_cases_es": "Flash sales | Lanzamientos | Ofertas limitadas",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-countdown-banner",
+      "settings": {
+        "dismissible": true,
+        "button_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": ["docs", "demo"]
+}

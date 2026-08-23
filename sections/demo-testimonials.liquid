@@ -1,0 +1,207 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="demo-testimonials demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient"
+  data-testimonials
+  data-autoplay="{{ section.settings.autoplay }}"
+>
+  <div class="page-width">
+    <div class="demo-section__header">
+      <h2 class="demo-section__title h2">
+        {%- if is_es and section.settings.title_es != blank -%}
+          {{ section.settings.title_es }}
+        {%- else -%}
+          {{ section.settings.title_en }}
+        {%- endif -%}
+      </h2>
+    </div>
+
+    <div class="demo-testimonials__track" data-testimonials-track>
+      {%- for block in section.blocks -%}
+        <article class="demo-testimonials__slide" {{ block.shopify_attributes }}>
+          <div class="demo-testimonials__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..block.settings.rating) -%}★{%- endfor -%}
+          </div>
+          <blockquote class="demo-testimonials__quote">
+            {%- if is_es and block.settings.quote_es != blank -%}
+              “{{ block.settings.quote_es }}”
+            {%- else -%}
+              “{{ block.settings.quote_en }}”
+            {%- endif -%}
+          </blockquote>
+          <div class="demo-testimonials__author">
+            {%- if block.settings.avatar != blank -%}
+              {{
+                block.settings.avatar
+                | image_url: width: 96
+                | image_tag: class: 'demo-testimonials__avatar', loading: 'lazy', alt: block.settings.author_en
+              }}
+            {%- endif -%}
+            <div>
+              <p class="h5" style="margin:0;">
+                {%- if is_es and block.settings.author_es != blank -%}
+                  {{ block.settings.author_es }}
+                {%- else -%}
+                  {{ block.settings.author_en }}
+                {%- endif -%}
+              </p>
+              {%- if block.settings.source_en != blank or block.settings.source_es != blank -%}
+                <p style="margin:0;font-size:1.3rem;opacity:0.7;">
+                  {%- if is_es and block.settings.source_es != blank -%}
+                    {{ block.settings.source_es }}
+                  {%- else -%}
+                    {{ block.settings.source_en }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo: Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Lo que dicen nuestros clientes"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay slider",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote_en",
+          "label": "Quote (English)",
+          "default": "The quality exceeded my expectations. Fast shipping and great support."
+        },
+        {
+          "type": "textarea",
+          "id": "quote_es",
+          "label": "Quote (Spanish)",
+          "default": "La calidad superó mis expectativas. Envío rápido y excelente soporte."
+        },
+        {
+          "type": "text",
+          "id": "author_en",
+          "label": "Author (English)",
+          "default": "Maria G."
+        },
+        {
+          "type": "text",
+          "id": "author_es",
+          "label": "Author (Spanish)",
+          "default": "María G."
+        },
+        {
+          "type": "text",
+          "id": "source_en",
+          "label": "Source (English)",
+          "default": "Verified buyer"
+        },
+        {
+          "type": "text",
+          "id": "source_es",
+          "label": "Source (Spanish)",
+          "default": "Comprador verificado"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo: Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "author_en": "James L.", "author_es": "James L.", "quote_en": "Beautiful design and seamless checkout experience.", "quote_es": "Diseño hermoso y checkout sin fricciones." } },
+        { "type": "testimonial", "settings": { "author_en": "Ana R.", "author_es": "Ana R.", "quote_en": "Perfect for showcasing products with custom sections.", "quote_es": "Perfecto para mostrar productos con secciones custom." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

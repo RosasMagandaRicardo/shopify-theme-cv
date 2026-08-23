@@ -1,0 +1,199 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="demo-lookbook demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="demo-section__header">
+      <h2 class="demo-section__title h2">
+        {%- if is_es and section.settings.title_es != blank -%}
+          {{ section.settings.title_es }}
+        {%- else -%}
+          {{ section.settings.title_en }}
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.subtitle_en != blank or section.settings.subtitle_es != blank -%}
+        <p class="demo-section__subtitle">
+          {%- if is_es and section.settings.subtitle_es != blank -%}
+            {{ section.settings.subtitle_es }}
+          {%- else -%}
+            {{ section.settings.subtitle_en }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="demo-lookbook__image-wrap" data-lookbook>
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag: class: 'demo-lookbook__image', loading: 'lazy', sizes: '(min-width: 990px) 1200px, 100vw'
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'demo-lookbook__image' }}
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        <button
+          type="button"
+          class="demo-lookbook__hotspot"
+          data-hotspot
+          style="left: {{ block.settings.position_x }}%; top: {{ block.settings.position_y }}%;"
+          aria-label="{{ product.title | default: 'Product hotspot' }}"
+          {{ block.shopify_attributes }}
+        >
+          +
+          <div class="demo-lookbook__popup" data-hotspot-popup role="dialog">
+            {%- if product != blank -%}
+              {%- if product.featured_image -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 400
+                  | image_tag: loading: 'lazy', alt: product.title
+                }}
+              {%- endif -%}
+              <p class="h4">{{ product.title }}</p>
+              {% render 'price', product: product, use_variant: true, show_badges: true %}
+              <a href="{{ product.url }}" class="button button--primary button--small">
+                {{ 'products.product.view_full_details' | t }}
+              </a>
+            {%- else -%}
+              <p>{{ 'sections.demo_lookbook.placeholder_product' | t }}</p>
+            {%- endif -%}
+          </div>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo: Shoppable Lookbook",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Shop the look"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Compra el look"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_en",
+      "label": "Subtitle (English)",
+      "default": "Click hotspots to explore products on the image."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_es",
+      "label": "Subtitle (Spanish)",
+      "default": "Haz clic en los hotspots para explorar productos en la imagen."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lookbook image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "position_x",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal position",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical position",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo: Shoppable Lookbook",
+      "blocks": [
+        { "type": "hotspot", "settings": { "position_x": 30, "position_y": 40 } },
+        { "type": "hotspot", "settings": { "position_x": 65, "position_y": 55 } },
+        { "type": "hotspot", "settings": { "position_x": 48, "position_y": 72 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "catalog": {
+      "type": "section-catalog",
+      "settings": {}
+    }
+  },
+  "order": ["catalog"]
+}

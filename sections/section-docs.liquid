@@ -1,0 +1,295 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-docs section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient{% if section.settings.sticky_desktop %} section-docs--sticky{% endif %}{% if section.settings.layout == 'side' %} section-docs--layout-side{% endif %}">
+  {%- if section.settings.badge != blank -%}
+    <p class="section-docs__badge">{{ section.settings.badge }}</p>
+  {%- endif -%}
+
+  <h2 class="section-docs__title">
+    {%- if is_es and section.settings.title_es != blank -%}
+      {{ section.settings.title_es }}
+    {%- else -%}
+      {{ section.settings.title_en | default: section.settings.title_es }}
+    {%- endif -%}
+  </h2>
+
+  {%- if section.settings.subtitle_en != blank or section.settings.subtitle_es != blank -%}
+    <p class="section-docs__subtitle">
+      {%- if is_es and section.settings.subtitle_es != blank -%}
+        {{ section.settings.subtitle_es }}
+      {%- else -%}
+        {{ section.settings.subtitle_en | default: section.settings.subtitle_es }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if section.settings.use_cases_en != blank or section.settings.use_cases_es != blank -%}
+    <h3 class="section-docs__settings-title">{{ 'sections.section_docs.use_cases' | t }}</h3>
+    <ul class="section-docs__use-cases">
+      {%- assign use_cases = section.settings.use_cases_en -%}
+      {%- if is_es and section.settings.use_cases_es != blank -%}
+        {%- assign use_cases = section.settings.use_cases_es -%}
+      {%- endif -%}
+      {%- assign cases = use_cases | split: '|' -%}
+      {%- for item in cases -%}
+        {%- if item != blank -%}
+          <li>{{ item | strip }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- assign has_settings = false -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'setting_doc' -%}
+      {%- assign has_settings = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if has_settings -%}
+    <h3 class="section-docs__settings-title">{{ 'sections.section_docs.settings_guide' | t }}</h3>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'setting_doc' -%}
+          <div class="section-docs__block" {{ block.shopify_attributes }}>
+            <p class="section-docs__setting-name">
+              {%- if is_es and block.settings.name_es != blank -%}
+                {{ block.settings.name_es }}
+              {%- else -%}
+                {{ block.settings.name_en | default: block.settings.name_es }}
+              {%- endif -%}
+            </p>
+            <p class="section-docs__setting-desc">
+              {%- if is_es and block.settings.description_es != blank -%}
+                {{ block.settings.description_es }}
+              {%- else -%}
+                {{ block.settings.description_en | default: block.settings.description_es }}
+              {%- endif -%}
+            </p>
+            {%- if block.settings.default_value != blank -%}
+              <p class="section-docs__setting-default">{{ 'sections.section_docs.default' | t }}: {{ block.settings.default_value }}</p>
+            {%- endif -%}
+          </div>
+        {%- when 'tech_note' -%}
+          <div class="section-docs__tech-note" {{ block.shopify_attributes }}>
+            <p class="section-docs__tech-note-title">
+              {%- if is_es and block.settings.title_es != blank -%}
+                {{ block.settings.title_es }}
+              {%- else -%}
+                {{ block.settings.title_en | default: block.settings.title_es }}
+              {%- endif -%}
+            </p>
+            <div>
+              {%- if is_es and block.settings.content_es != blank -%}
+                {{ block.settings.content_es }}
+              {%- else -%}
+                {{ block.settings.content_en | default: block.settings.content_es }}
+              {%- endif -%}
+            </div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'tech_note' -%}
+        <div class="section-docs__tech-note" {{ block.shopify_attributes }}>
+          <p class="section-docs__tech-note-title">
+            {%- if is_es and block.settings.title_es != blank -%}
+              {{ block.settings.title_es }}
+            {%- else -%}
+              {{ block.settings.title_en | default: block.settings.title_es }}
+            {%- endif -%}
+          </p>
+          <div>
+            {%- if is_es and block.settings.content_es != blank -%}
+              {{ block.settings.content_es }}
+            {%- else -%}
+              {{ block.settings.content_en | default: block.settings.content_es }}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Section docs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Section 01"
+    },
+    {
+      "type": "header",
+      "content": "Title (bilingual)"
+    },
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Interactive Hero"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Hero interactivo"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_en",
+      "label": "Subtitle (English)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_es",
+      "label": "Subtitle (Spanish)"
+    },
+    {
+      "type": "textarea",
+      "id": "use_cases_en",
+      "label": "Use cases (English, pipe-separated)",
+      "info": "Separate items with |"
+    },
+    {
+      "type": "textarea",
+      "id": "use_cases_es",
+      "label": "Use cases (Spanish, pipe-separated)"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "top", "label": "Docs above demo" },
+        { "value": "side", "label": "Docs beside demo (desktop)" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_desktop",
+      "label": "Sticky sidebar on desktop",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "setting_doc",
+      "name": "Setting documentation",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name_en",
+          "label": "Setting name (English)"
+        },
+        {
+          "type": "text",
+          "id": "name_es",
+          "label": "Setting name (Spanish)"
+        },
+        {
+          "type": "textarea",
+          "id": "description_en",
+          "label": "Description (English)"
+        },
+        {
+          "type": "textarea",
+          "id": "description_es",
+          "label": "Description (Spanish)"
+        },
+        {
+          "type": "text",
+          "id": "default_value",
+          "label": "Default value"
+        }
+      ]
+    },
+    {
+      "type": "tech_note",
+      "name": "Technical note",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "Title (English)"
+        },
+        {
+          "type": "text",
+          "id": "title_es",
+          "label": "Title (Spanish)"
+        },
+        {
+          "type": "richtext",
+          "id": "content_en",
+          "label": "Content (English)"
+        },
+        {
+          "type": "richtext",
+          "id": "content_es",
+          "label": "Content (Spanish)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section docs"
+    }
+  ]
+}
+{% endschema %}

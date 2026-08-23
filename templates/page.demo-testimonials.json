@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Autoplay slider",
+            "name_es": "Autoplay del slider",
+            "description_en": "Auto-scrolls testimonials every 6 seconds when enabled.",
+            "description_es": "Desplaza testimonios cada 6 segundos cuando está activo.",
+            "default_value": "true"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Testimonial blocks with star ratings, avatars, and bilingual quotes. Horizontal scroll-snap carousel with optional autoplay.</p>",
+            "content_es": "<p>Blocks de testimonio con estrellas, avatares y citas bilingües. Carrusel scroll-snap con autoplay opcional.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "t1"],
+      "settings": {
+        "badge": "Section 05",
+        "title_en": "Testimonials Slider",
+        "title_es": "Slider de testimonios",
+        "subtitle_en": "Social proof carousel with ratings, avatars, and bilingual content.",
+        "subtitle_es": "Carrusel de prueba social con ratings, avatares y contenido bilingüe.",
+        "use_cases_en": "Homepage social proof | Product page reviews | Landing pages",
+        "use_cases_es": "Prueba social en home | Reseñas en PDP | Landing pages",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-testimonials",
+      "settings": { "autoplay": true }
+    }
+  },
+  "order": ["docs", "demo"]
+}

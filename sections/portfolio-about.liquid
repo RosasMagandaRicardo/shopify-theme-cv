@@ -1,0 +1,101 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+
+<section class="portfolio-about section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width" style="max-width: 72rem;">
+    <h1 class="h1">
+      {%- if is_es -%}
+        {{ section.settings.title_es }}
+      {%- else -%}
+        {{ section.settings.title_en }}
+      {%- endif -%}
+    </h1>
+    <div class="rte">
+      {%- if is_es -%}
+        {{ section.settings.content_es }}
+      {%- else -%}
+        {{ section.settings.content_en }}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.github_url != blank -%}
+      <p style="margin-top:2rem;">
+        <a href="{{ section.settings.github_url }}" class="button button--primary" target="_blank" rel="noopener">
+          {{ 'sections.portfolio_about.view_github' | t }}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Portfolio about",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "About this project"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Sobre este proyecto"
+    },
+    {
+      "type": "richtext",
+      "id": "content_en",
+      "label": "Content (English)",
+      "default": "<p>This demo store showcases 8 custom Shopify theme sections built on a pruned Dawn fork. Each section includes bilingual documentation, rich JSON schemas, accessible markup, and vanilla JavaScript.</p><p><strong>Stack:</strong> Liquid, JSON Schema, CSS, JavaScript, Shopify Theme Check</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "content_es",
+      "label": "Content (Spanish)",
+      "default": "<p>Esta tienda demo muestra 8 secciones custom de Shopify sobre un fork reducido de Dawn. Cada sección incluye documentación bilingüe, schemas JSON, markup accesible y JavaScript vanilla.</p><p><strong>Stack:</strong> Liquid, JSON Schema, CSS, JavaScript, Shopify Theme Check</p>"
+    },
+    {
+      "type": "url",
+      "id": "github_url",
+      "label": "GitHub repository URL"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [{ "name": "Portfolio about" }]
+}
+{% endschema %}

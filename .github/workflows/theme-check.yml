@@ -1,0 +1,19 @@
+name: Theme Check
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  theme-check:
+    name: Theme Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Theme Check
+        uses: shopify/theme-check-action@v2
+        with:
+          theme-root: .
+          flags: --fail-level error

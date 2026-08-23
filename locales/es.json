@@ -387,6 +387,40 @@
       "min_error": "Este artículo tiene un mínimo de {{ min }}.",
       "max_error": "Este artículo tiene un máximo de {{ max }}.",
       "step_error": "Solo puedes agregar este artículo en incrementos de {{ step }}"
+    },
+    "section_docs": {
+      "use_cases": "Casos de uso",
+      "settings_guide": "Settings del theme editor",
+      "default": "Default"
+    },
+    "section_catalog": {
+      "filter_all": "Todos",
+      "tag_marketing": "Marketing",
+      "tag_product": "Producto",
+      "tag_interactive": "Interactivo",
+      "tag_seo": "SEO",
+      "tag_conversion": "Conversión",
+      "view_demo": "Ver demo"
+    },
+    "portfolio_home": {
+      "view_catalog": "Ver catálogo de secciones",
+      "view_shop": "Explorar tienda",
+      "about_project": "Sobre el proyecto"
+    },
+    "portfolio_about": {
+      "view_github": "Ver en GitHub"
+    },
+    "demo_lookbook": {
+      "placeholder_product": "Selecciona un producto para este hotspot"
+    },
+    "demo_comparison": {
+      "feature": "Feature"
+    },
+    "demo_countdown": {
+      "days": "Días",
+      "hours": "Horas",
+      "minutes": "Min",
+      "seconds": "Seg"
     }
   },
   "localization": {

@@ -1,0 +1,217 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+  assign height_class = 'demo-hero--medium'
+  if section.settings.height == 'small'
+    assign height_class = 'demo-hero--small'
+  elsif section.settings.height == 'large'
+    assign height_class = 'demo-hero--large'
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding { padding-top: 0; padding-bottom: 0; }
+  #DemoHero-{{ section.id }} .demo-hero__overlay { opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; }
+{%- endstyle -%}
+
+<section
+  id="DemoHero-{{ section.id }}"
+  class="demo-hero demo-section {{ height_class }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient"
+>
+  <div class="demo-hero__media" aria-hidden="true">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: section.settings.autoplay, loop: true, muted: true, playsinline: true }}
+    {%- elsif section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 3840
+        | image_tag: loading: 'eager', sizes: '100vw', widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    <div class="demo-hero__overlay"></div>
+  </div>
+
+  <div class="demo-hero__content page-width">
+    <h2 class="demo-hero__heading {{ section.settings.heading_size }}">
+      {%- if is_es and section.settings.heading_es != blank -%}
+        {{ section.settings.heading_es }}
+      {%- else -%}
+        {{ section.settings.heading_en }}
+      {%- endif -%}
+    </h2>
+
+    {%- if section.settings.text_en != blank or section.settings.text_es != blank -%}
+      <p class="demo-hero__text">
+        {%- if is_es and section.settings.text_es != blank -%}
+          {{ section.settings.text_es }}
+        {%- else -%}
+          {{ section.settings.text_en }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <div class="demo-hero__buttons">
+      {%- if section.settings.button_label_en != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="button{% if section.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+        >
+          {%- if is_es and section.settings.button_label_es != blank -%}
+            {{ section.settings.button_label_es }}
+          {%- else -%}
+            {{ section.settings.button_label_en }}
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.button_label_2_en != blank -%}
+        <a href="{{ section.settings.button_link_2 | default: '#' }}" class="button button--secondary">
+          {%- if is_es and section.settings.button_label_2_es != blank -%}
+            {{ section.settings.button_label_2_es }}
+          {%- else -%}
+            {{ section.settings.button_label_2_en }}
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo: Interactive Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background video (overrides image)"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay video",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Section height",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h0"
+    },
+    {
+      "type": "header",
+      "content": "Content (bilingual)"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "Heading (English)",
+      "default": "Elevate your storefront"
+    },
+    {
+      "type": "text",
+      "id": "heading_es",
+      "label": "Heading (Spanish)",
+      "default": "Eleva tu tienda online"
+    },
+    {
+      "type": "textarea",
+      "id": "text_en",
+      "label": "Text (English)",
+      "default": "Custom hero with image or video, gradient overlay and configurable CTAs."
+    },
+    {
+      "type": "textarea",
+      "id": "text_es",
+      "label": "Text (Spanish)",
+      "default": "Hero custom con imagen o video, overlay gradiente y CTAs configurables."
+    },
+    {
+      "type": "text",
+      "id": "button_label_en",
+      "label": "Button 1 (English)",
+      "default": "Shop now"
+    },
+    {
+      "type": "text",
+      "id": "button_label_es",
+      "label": "Button 1 (Spanish)",
+      "default": "Comprar ahora"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_style_secondary",
+      "label": "Button 1 secondary style",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label_2_en",
+      "label": "Button 2 (English)",
+      "default": "View catalog"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2_es",
+      "label": "Button 2 (Spanish)",
+      "default": "Ver catálogo"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [{ "name": "Demo: Interactive Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,243 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+  assign columns = section.blocks | where: 'type', 'column'
+  assign features = section.blocks | where: 'type', 'feature'
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="demo-comparison demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="demo-section__header">
+      <h2 class="demo-section__title h2">
+        {%- if is_es and section.settings.title_es != blank -%}
+          {{ section.settings.title_es }}
+        {%- else -%}
+          {{ section.settings.title_en }}
+        {%- endif -%}
+      </h2>
+    </div>
+
+    <div class="demo-comparison__table-wrap">
+      <table class="demo-comparison__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'sections.demo_comparison.feature' | t }}</th>
+            {%- for block in columns -%}
+              <th
+                scope="col"
+                class="{% if block.settings.highlight %}is-highlight{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if is_es and block.settings.title_es != blank -%}
+                  {{ block.settings.title_es }}
+                {%- else -%}
+                  {{ block.settings.title_en }}
+                {%- endif -%}
+              </th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for feature in features -%}
+            <tr {{ feature.shopify_attributes }}>
+              <th scope="row">
+                {%- if is_es and feature.settings.label_es != blank -%}
+                  {{ feature.settings.label_es }}
+                {%- else -%}
+                  {{ feature.settings.label_en }}
+                {%- endif -%}
+              </th>
+              {%- for block in columns -%}
+                {%- assign col_index = forloop.index -%}
+                {%- assign value_key = 'value_' | append: col_index -%}
+                {%- assign custom_key = value_key | append: '_custom' -%}
+                {%- assign cell_value = feature.settings[value_key] -%}
+                <td class="{% if block.settings.highlight %}is-highlight{% endif %}">
+                  {%- if cell_value == 'yes' -%}
+                    <span class="demo-comparison__check" aria-label="Yes">✓</span>
+                  {%- elsif cell_value == 'no' -%}
+                    <span aria-label="No">—</span>
+                  {%- else -%}
+                    {{ feature.settings[custom_key] }}
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo: Comparison Table",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Compare plans"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Comparar planes"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "Column title (English)",
+          "default": "Basic"
+        },
+        {
+          "type": "text",
+          "id": "title_es",
+          "label": "Column title (Spanish)",
+          "default": "Básico"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight column",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label_en",
+          "label": "Feature (English)",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "label_es",
+          "label": "Feature (Spanish)",
+          "default": "Envío gratis"
+        },
+        {
+          "type": "select",
+          "id": "value_1",
+          "label": "Column 1 value",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "custom", "label": "Custom text" }
+          ],
+          "default": "yes"
+        },
+        {
+          "type": "text",
+          "id": "value_1_custom",
+          "label": "Column 1 custom text"
+        },
+        {
+          "type": "select",
+          "id": "value_2",
+          "label": "Column 2 value",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "custom", "label": "Custom text" }
+          ],
+          "default": "yes"
+        },
+        {
+          "type": "text",
+          "id": "value_2_custom",
+          "label": "Column 2 custom text"
+        },
+        {
+          "type": "select",
+          "id": "value_3",
+          "label": "Column 3 value",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "custom", "label": "Custom text" }
+          ],
+          "default": "yes"
+        },
+        {
+          "type": "text",
+          "id": "value_3_custom",
+          "label": "Column 3 custom text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo: Comparison Table",
+      "blocks": [
+        { "type": "column", "settings": { "title_en": "Starter", "title_es": "Inicial" } },
+        { "type": "column", "settings": { "title_en": "Pro", "title_es": "Pro", "highlight": true } },
+        { "type": "column", "settings": { "title_en": "Enterprise", "title_es": "Empresa" } },
+        { "type": "feature", "settings": { "label_en": "Free shipping", "label_es": "Envío gratis", "value_1": "no", "value_2": "yes", "value_3": "yes" } },
+        { "type": "feature", "settings": { "label_en": "Priority support", "label_es": "Soporte prioritario", "value_1": "no", "value_2": "yes", "value_3": "yes" } },
+        { "type": "feature", "settings": { "label_en": "Custom integrations", "label_es": "Integraciones custom", "value_1": "no", "value_2": "no", "value_3": "yes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

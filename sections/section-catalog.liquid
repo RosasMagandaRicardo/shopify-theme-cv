@@ -1,0 +1,302 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-catalog demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="demo-section__header">
+      <h1 class="demo-section__title h1">
+        {%- if is_es and section.settings.title_es != blank -%}
+          {{ section.settings.title_es }}
+        {%- else -%}
+          {{ section.settings.title_en }}
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.subtitle_en != blank or section.settings.subtitle_es != blank -%}
+        <p class="demo-section__subtitle">
+          {%- if is_es and section.settings.subtitle_es != blank -%}
+            {{ section.settings.subtitle_es }}
+          {%- else -%}
+            {{ section.settings.subtitle_en }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="section-catalog__filters" data-catalog-filters>
+      <button type="button" class="section-catalog__filter is-active" data-filter="all">
+        {{ 'sections.section_catalog.filter_all' | t }}
+      </button>
+      <button type="button" class="section-catalog__filter" data-filter="marketing">{{ 'sections.section_catalog.tag_marketing' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="product">{{ 'sections.section_catalog.tag_product' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="interactive">{{ 'sections.section_catalog.tag_interactive' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="seo">{{ 'sections.section_catalog.tag_seo' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="conversion">{{ 'sections.section_catalog.tag_conversion' | t }}</button>
+    </div>
+
+    <div class="section-catalog__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign title = block.settings.title_en
+          assign desc = block.settings.description_en
+          if is_es and block.settings.title_es != blank
+            assign title = block.settings.title_es
+          endif
+          if is_es and block.settings.description_es != blank
+            assign desc = block.settings.description_es
+          endif
+        -%}
+        <article
+          class="section-catalog__card"
+          data-tags="{{ block.settings.tags }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 800
+              | image_tag: class: 'section-catalog__card-image', loading: 'lazy', alt: title
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'section-catalog__card-image' }}
+          {%- endif -%}
+          <div class="section-catalog__card-body">
+            <div class="section-catalog__card-tags">
+              {%- assign tag_list = block.settings.tags | split: ',' -%}
+              {%- for tag in tag_list -%}
+                <span class="section-catalog__tag">{{ tag | strip }}</span>
+              {%- endfor -%}
+            </div>
+            <h2 class="section-catalog__card-title h3">{{ title }}</h2>
+            <p class="section-catalog__card-desc">{{ desc }}</p>
+            {%- if block.settings.demo_link != blank -%}
+              <a href="{{ block.settings.demo_link }}" class="button button--primary">
+                {{ 'sections.section_catalog.view_demo' | t }}
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Section catalog",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Custom sections catalog"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Catálogo de secciones custom"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_en",
+      "label": "Subtitle (English)",
+      "default": "Explore interactive Shopify theme sections with live demos and documentation."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_es",
+      "label": "Subtitle (Spanish)",
+      "default": "Explora secciones custom de Shopify con demos en vivo y documentación."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "section_card",
+      "name": "Section card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Preview image"
+        },
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "Title (English)"
+        },
+        {
+          "type": "text",
+          "id": "title_es",
+          "label": "Title (Spanish)"
+        },
+        {
+          "type": "textarea",
+          "id": "description_en",
+          "label": "Description (English)"
+        },
+        {
+          "type": "textarea",
+          "id": "description_es",
+          "label": "Description (Spanish)"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Tags (comma-separated)",
+          "info": "marketing, product, interactive, seo, conversion",
+          "default": "marketing"
+        },
+        {
+          "type": "url",
+          "id": "demo_link",
+          "label": "Demo page link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section catalog",
+      "blocks": [
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Interactive Hero",
+            "title_es": "Hero interactivo",
+            "description_en": "Full-width hero with image or video, overlay and dual CTAs.",
+            "description_es": "Hero a ancho completo con imagen o video, overlay y CTAs duales.",
+            "tags": "marketing",
+            "demo_link": "/pages/demo-hero"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Collection Carousel",
+            "title_es": "Carrusel de colección",
+            "description_en": "Featured products carousel with navigation and autoplay.",
+            "description_es": "Carrusel de productos destacados con navegación y autoplay.",
+            "tags": "product",
+            "demo_link": "/pages/demo-carousel"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Shoppable Lookbook",
+            "title_es": "Lookbook comprable",
+            "description_en": "Image hotspots linking to products with quick-view popups.",
+            "description_es": "Hotspots en imagen vinculados a productos con popups.",
+            "tags": "interactive,product",
+            "demo_link": "/pages/demo-lookbook"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Comparison Table",
+            "title_es": "Tabla comparativa",
+            "description_en": "Feature comparison for plans, subscriptions or B2B tiers.",
+            "description_es": "Comparación de features para planes, suscripciones o B2B.",
+            "tags": "conversion",
+            "demo_link": "/pages/demo-comparison"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Testimonials Slider",
+            "title_es": "Slider de testimonios",
+            "description_en": "Social proof carousel with ratings and avatars.",
+            "description_es": "Carrusel de prueba social con ratings y avatares.",
+            "tags": "marketing",
+            "demo_link": "/pages/demo-testimonials"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "FAQ with JSON-LD",
+            "title_es": "FAQ con JSON-LD",
+            "description_en": "Accessible accordion with optional structured data for SEO.",
+            "description_es": "Acordeón accesible con datos estructurados opcionales para SEO.",
+            "tags": "seo",
+            "demo_link": "/pages/demo-faq"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Countdown Banner",
+            "title_es": "Banner countdown",
+            "description_en": "Urgency banner with countdown timer and dismiss option.",
+            "description_es": "Banner de urgencia con countdown y opción de cerrar.",
+            "tags": "marketing,conversion",
+            "demo_link": "/pages/demo-countdown"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Sticky Add to Cart",
+            "title_es": "Sticky Add to Cart",
+            "description_en": "PDP bar that appears when main buy box scrolls out of view.",
+            "description_es": "Barra en PDP que aparece al hacer scroll fuera del buy box.",
+            "tags": "conversion,product",
+            "demo_link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

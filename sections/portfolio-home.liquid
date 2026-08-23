@@ -1,0 +1,196 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="portfolio-home section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width portfolio-home__hero">
+    {%- if section.settings.badge != blank -%}
+      <span class="demo-section__badge">{{ section.settings.badge }}</span>
+    {%- endif -%}
+
+    <h1 class="h0">
+      {%- if is_es and section.settings.heading_es != blank -%}
+        {{ section.settings.heading_es }}
+      {%- else -%}
+        {{ section.settings.heading_en }}
+      {%- endif -%}
+    </h1>
+
+    <p class="demo-section__subtitle">
+      {%- if is_es and section.settings.text_es != blank -%}
+        {{ section.settings.text_es }}
+      {%- else -%}
+        {{ section.settings.text_en }}
+      {%- endif -%}
+    </p>
+
+    <div class="portfolio-home__cta-row">
+      {%- if section.settings.catalog_link != blank -%}
+        <a href="{{ section.settings.catalog_link }}" class="button button--primary">
+          {{ 'sections.portfolio_home.view_catalog' | t }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.shop_link != blank -%}
+        <a href="{{ section.settings.shop_link }}" class="button button--secondary">
+          {{ 'sections.portfolio_home.view_shop' | t }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.about_link != blank -%}
+        <a href="{{ section.settings.about_link }}" class="link underlined-link">
+          {{ 'sections.portfolio_home.about_project' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="portfolio-home__stats">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <span class="portfolio-home__stat-value">{{ block.settings.value }}</span>
+          <span class="portfolio-home__stat-label">
+            {%- if is_es and block.settings.label_es != blank -%}
+              {{ block.settings.label_es }}
+            {%- else -%}
+              {{ block.settings.label_en }}
+            {%- endif -%}
+          </span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Portfolio home",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Shopify Theme Developer"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "Heading (English)",
+      "default": "Custom Shopify Sections Demo"
+    },
+    {
+      "type": "text",
+      "id": "heading_es",
+      "label": "Heading (Spanish)",
+      "default": "Demo de secciones Shopify custom"
+    },
+    {
+      "type": "textarea",
+      "id": "text_en",
+      "label": "Text (English)",
+      "default": "A live portfolio store showcasing 8 custom theme sections with bilingual documentation, rich schemas, and e-commerce best practices."
+    },
+    {
+      "type": "textarea",
+      "id": "text_es",
+      "label": "Text (Spanish)",
+      "default": "Tienda demo en vivo con 8 secciones custom, documentación bilingüe, schemas ricos y buenas prácticas de e-commerce."
+    },
+    {
+      "type": "url",
+      "id": "catalog_link",
+      "label": "Catalog link"
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop link"
+    },
+    {
+      "type": "url",
+      "id": "about_link",
+      "label": "About link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "8"
+        },
+        {
+          "type": "text",
+          "id": "label_en",
+          "label": "Label (English)",
+          "default": "Custom sections"
+        },
+        {
+          "type": "text",
+          "id": "label_es",
+          "label": "Label (Spanish)",
+          "default": "Secciones custom"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Portfolio home",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "8", "label_en": "Custom sections", "label_es": "Secciones custom" } },
+        { "type": "stat", "settings": { "value": "2", "label_en": "Languages", "label_es": "Idiomas" } },
+        { "type": "stat", "settings": { "value": "100%", "label_en": "Theme editor ready", "label_es": "Listo para theme editor" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

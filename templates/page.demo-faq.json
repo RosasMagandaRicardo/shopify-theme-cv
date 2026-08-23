@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "JSON-LD structured data",
+            "name_es": "Datos estructurados JSON-LD",
+            "description_en": "Outputs FAQPage schema.org markup for rich search results when enabled.",
+            "description_es": "Genera markup schema.org FAQPage para rich results cuando está activo.",
+            "default_value": "true"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Accessible accordion with aria-expanded toggles. FAQ JSON-LD generated from block content. Respects open-first setting for UX.</p>",
+            "content_es": "<p>Acordeón accesible con aria-expanded. JSON-LD FAQ generado desde blocks. Respeta setting open-first para UX.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "t1"],
+      "settings": {
+        "badge": "Section 06",
+        "title_en": "FAQ with JSON-LD",
+        "title_es": "FAQ con JSON-LD",
+        "subtitle_en": "Accessible FAQ accordion with optional structured data for SEO.",
+        "subtitle_es": "Acordeón FAQ accesible con datos estructurados opcionales para SEO.",
+        "use_cases_en": "Product FAQs | Shipping info | Support pages",
+        "use_cases_es": "FAQ de producto | Info de envío | Páginas de soporte",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-faq",
+      "settings": { "enable_json_ld": true, "open_first": true }
+    }
+  },
+  "order": ["docs", "demo"]
+}

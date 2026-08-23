@@ -1,99 +1,124 @@
-# Dawn
+# Sections Demo — Shopify Theme Portfolio
 
-[![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)
+**EN | [ES](#español)**
 
-[Getting started](#getting-started) |
-[Staying up to date with Dawn changes](#staying-up-to-date-with-dawn-changes) |
-[Developer tools](#developer-tools) |
-[Contributing](#contributing) |
-[Code of conduct](#code-of-conduct) |
-[Theme Store submission](#theme-store-submission) |
-[License](#license)
+A live demo Shopify store showcasing **8 custom theme sections** built on a pruned [Dawn](https://github.com/Shopify/dawn) fork. Designed as a portfolio piece for e-commerce developers.
 
-Dawn represents a HTML-first, JavaScript-only-as-needed approach to theme development. It's Shopify's first source available theme with performance, flexibility, and [Online Store 2.0 features](https://www.shopify.com/partners/blog/shopify-online-store) built-in and acts as a reference for building Shopify themes.
+## Live demo
 
-* **Web-native in its purest form:** Themes run on the [evergreen web](https://www.w3.org/2001/tag/doc/evergreen-web/). We leverage the latest web browsers to their fullest, while maintaining support for the older ones through progressive enhancement—not polyfills.
-* **Lean, fast, and reliable:** Functionality and design defaults to “no” until it meets this requirement. Code ships on quality. Themes must be built with purpose. They shouldn’t support each and every feature in Shopify.
-* **Server-rendered:** HTML must be rendered by Shopify servers using Liquid. Business logic and platform primitives such as translations and money formatting don’t belong on the client. Async and on-demand rendering of parts of the page is OK, but we do it sparingly as a progressive enhancement.
-* **Functional, not pixel-perfect:** The Web doesn’t require each page to be rendered pixel-perfect by each browser engine. Using semantic markup, progressive enhancement, and clever design, we ensure that themes remain functional regardless of the browser.
+> Replace with your dev store URL after deploy: `https://YOUR-STORE.myshopify.com`
 
-You can find a more detailed version of our theme code principles in the [contribution guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md#theme-code-principles).
+## What's included
 
-## Getting started
-We recommend using Dawn as a starting point for theme development. [Learn more on Shopify.dev](https://shopify.dev/themes/getting-started/create).
+| # | Section | Demo page | Tags |
+|---|---------|-----------|------|
+| 01 | Interactive Hero | `/pages/demo-hero` | Marketing |
+| 02 | Collection Carousel | `/pages/demo-carousel` | Product |
+| 03 | Shoppable Lookbook | `/pages/demo-lookbook` | Interactive, Product |
+| 04 | Comparison Table | `/pages/demo-comparison` | Conversion |
+| 05 | Testimonials Slider | `/pages/demo-testimonials` | Marketing |
+| 06 | FAQ + JSON-LD | `/pages/demo-faq` | SEO |
+| 07 | Countdown Banner | `/pages/demo-countdown` | Marketing, Conversion |
+| 08 | Sticky Add to Cart | Any PDP | Conversion, Product |
 
-> If you're building a theme for the Shopify Theme Store, then you can use Dawn as a starting point. However, the theme that you submit needs to be [substantively different from Dawn](https://shopify.dev/themes/store/requirements#uniqueness) so that it provides added value for merchants. Learn about the [ways that you can use Dawn](https://shopify.dev/themes/tools/dawn#ways-to-use-dawn).
+Each demo page pairs the section with a **documentation panel** (`section-docs`) explaining theme editor settings and technical notes — bilingual ES/EN.
 
-Please note that the main branch may include code for features not yet released. The "stable" version of Dawn is available in the theme store.
+## Stack
 
-## Staying up to date with Dawn changes
+- Liquid + JSON Schema (Shopify sections)
+- Vanilla JavaScript (no frameworks)
+- CSS custom properties (Dawn design tokens)
+- Dawn fork (cart drawer, product cards, header)
+- Theme Check CI
+- Bilingual locales (`en.default.json`, `es.json`)
 
-Say you're building a new theme off Dawn but you still want to be able to pull in the latest changes, you can add a remote `upstream` pointing to this Dawn repository.
+## Quick start
 
-1. Navigate to your local theme folder.
-2. Verify the list of remotes and validate that you have both an `origin` and `upstream`:
-```sh
-git remote -v
+### Prerequisites
+
+- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli)
+- Shopify Partner account + dev store
+
+### Development
+
+```bash
+npm install -g @shopify/cli@latest
+cd shopify-sections-demo
+shopify theme dev --store YOUR-STORE.myshopify.com
 ```
-3. If you don't see an `upstream`, you can add one that points to Shopify's Dawn repository:
-```sh
-git remote add upstream https://github.com/Shopify/dawn.git
-```
-4. Pull in the latest Dawn changes into your repository:
-```sh
-git fetch upstream
-git pull upstream main
+
+### Deploy
+
+```bash
+shopify theme push --store YOUR-STORE.myshopify.com
 ```
 
-## Developer tools
+See [docs/STORE_SETUP.md](docs/STORE_SETUP.md) for pages, menu, product import, and language setup.
 
-There are a number of really useful tools that the Shopify Themes team uses during development. Dawn is already set up to work with these tools.
+## Project structure
 
-### Shopify CLI
+```
+sections/
+  section-docs.liquid          # Documentation panel (meta section)
+  section-catalog.liquid       # Section index with filters
+  portfolio-home.liquid        # Portfolio landing
+  portfolio-about.liquid       # About page
+  demo-*.liquid                # 8 showcase sections
+templates/
+  index.json                   # Home: portfolio + catalog
+  page.sections.json           # Full catalog page
+  page.demo-*.json             # Demo + docs layouts
+  product.json                 # Includes sticky ATC
+assets/
+  sections-demo.css            # Shared portfolio styles
+  sections-demo.js             # Carousel, FAQ, countdown, etc.
+data/
+  demo-products.csv            # 15 products for import
+```
 
-[Shopify CLI](https://github.com/Shopify/shopify-cli) helps you build Shopify themes faster and is used to automate and enhance your local development workflow. It comes bundled with a suite of commands for developing Shopify themes—everything from working with themes on a Shopify store (e.g. creating, publishing, deleting themes) or launching a development server for local theme development.
+## Architecture
 
-You can follow this [quick start guide for theme developers](https://shopify.dev/docs/themes/tools/cli) to get started.
+```
+Home (portfolio) → Section catalog → Individual demo pages (docs + live section)
+                                   → Functional shop (PLP / PDP / cart)
+```
 
-### Theme Check
+Demo pages use a **side-by-side layout** on desktop: documentation sticky sidebar + live section preview.
 
-We recommend using [Theme Check](https://github.com/shopify/theme-check) as a way to validate and lint your Shopify themes.
+## Portfolio assets checklist
 
-We've added Theme Check to Dawn's [list of VS Code extensions](/.vscode/extensions.json) so if you're using Visual Studio Code as your code editor of choice, you'll be prompted to install the [Theme Check VS Code](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) extension upon opening VS Code after you've forked and cloned Dawn.
+- [ ] Deploy to dev store with password protection
+- [ ] Record GIFs of theme editor configuring each section
+- [ ] 2–3 min Loom walkthrough (catalog + theme editor)
+- [ ] Add live URL + GitHub link to CV/LinkedIn
+- [ ] Run Lighthouse mobile audit and note score in About page
 
-You can also run it from a terminal with the following Shopify CLI command:
+## Theme Check
 
 ```bash
 shopify theme check
 ```
 
-### Continuous Integration
+CI runs automatically on push via GitHub Actions.
 
-Dawn uses [GitHub Actions](https://github.com/features/actions) to maintain the quality of the theme. [This is a starting point](https://github.com/Shopify/dawn/blob/main/.github/workflows/ci.yml) and what we suggest to use in order to ensure you're building better themes. Feel free to build off of it!
+---
 
-#### Shopify/lighthouse-ci-action
+## Español
 
-We love fast websites! Which is why we created [Shopify/lighthouse-ci-action](https://github.com/Shopify/lighthouse-ci-action). This runs a series of [Google Lighthouse](https://developers.google.com/web/tools/lighthouse) audits for the home, product and collections pages on a store to ensure code that gets added doesn't degrade storefront performance over time.
+Tienda demo en vivo con **8 secciones custom** sobre un fork reducido de Dawn. Portfolio para desarrolladores e-commerce.
 
-#### Shopify/theme-check-action
+### Inicio rápido
 
-Dawn runs [Theme Check](#Theme-Check) on every commit via [Shopify/theme-check-action](https://github.com/Shopify/theme-check-action).
+```bash
+shopify theme dev --store TU-TIENDA.myshopify.com
+```
 
-## Contributing
+Consulta [docs/STORE_SETUP.md](docs/STORE_SETUP.md) para configurar páginas, menú, productos demo e idiomas ES/EN.
 
-Want to make commerce better for everyone by contributing to Dawn? We'd love your help! Please read our [contributing guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build for Dawn.
+### Secciones incluidas
 
-## Code of conduct
+Catálogo completo en `/pages/sections` — cada demo incluye panel de documentación bilingüe con explicación de settings del theme editor.
 
-All developers who wish to contribute through code or issues, please first read our [Code of Conduct](https://github.com/Shopify/dawn/blob/main/.github/CODE_OF_CONDUCT.md).
+---
 
-## Theme Store submission
-
-The [Shopify Theme Store](https://themes.shopify.com/) is the place where Shopify merchants find the themes that they'll use to showcase and support their business. As a theme partner, you can create themes for the Shopify Theme Store and reach an international audience of an ever-growing number of entrepreneurs.
-
-Ensure that you follow the list of [theme store requirements](https://shopify.dev/themes/store/requirements) if you're interested in becoming a [Shopify Theme Partner](https://themes.shopify.com/services/themes/guidelines) and building themes for the Shopify platform.
-
-## License
-
-Copyright (c) 2021-present Shopify Inc. See [LICENSE](/LICENSE.md) for further details.
+Built by Ricardo · Shopify Theme Developer

@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Collection",
+            "name_es": "Colección",
+            "description_en": "Select which collection to pull products from. Falls back to All products.",
+            "description_es": "Selecciona la colección de productos. Usa All products por defecto.",
+            "default_value": "all"
+          }
+        },
+        "s2": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Autoplay",
+            "name_es": "Autoplay",
+            "description_en": "Automatically scrolls the carousel every 5 seconds. Disabled when prefers-reduced-motion is set.",
+            "description_es": "Desplaza el carrusel cada 5 segundos. Se desactiva con prefers-reduced-motion.",
+            "default_value": "false"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Reuses Dawn card-product snippet for consistent product cards. Horizontal scroll with scroll-snap and optional JS navigation arrows.</p>",
+            "content_es": "<p>Reutiliza el snippet card-product de Dawn. Scroll horizontal con scroll-snap y flechas de navegación opcionales.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "t1"],
+      "settings": {
+        "badge": "Section 02",
+        "title_en": "Collection Carousel",
+        "title_es": "Carrusel de colección",
+        "subtitle_en": "Horizontal product carousel with configurable columns, navigation, and autoplay.",
+        "subtitle_es": "Carrusel horizontal de productos con columnas, navegación y autoplay configurables.",
+        "use_cases_en": "Featured products | New arrivals | Cross-sell rows",
+        "use_cases_es": "Productos destacados | Novedades | Filas de cross-sell",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-collection-carousel",
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "show_navigation": true
+      }
+    }
+  },
+  "order": ["docs", "demo"]
+}

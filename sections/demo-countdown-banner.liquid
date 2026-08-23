@@ -1,0 +1,154 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+  assign end_iso = section.settings.end_date | default: '2026-12-31T23:59:59'
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="demo-countdown demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient{% if section.settings.sticky %} is-sticky{% endif %}"
+  data-countdown
+  data-end="{{ end_iso }}"
+  data-dismiss-key="countdown-{{ section.id }}"
+  data-hide-on-end="{{ section.settings.hide_on_end }}"
+  style="position: relative;"
+>
+  {%- if section.settings.dismissible -%}
+    <button type="button" class="demo-countdown__dismiss" data-countdown-dismiss aria-label="{{ 'accessibility.close' | t }}">×</button>
+  {%- endif -%}
+
+  <div class="page-width demo-countdown__inner">
+    <p class="h4" style="margin:0;">
+      {%- if is_es and section.settings.heading_es != blank -%}
+        {{ section.settings.heading_es }}
+      {%- else -%}
+        {{ section.settings.heading_en }}
+      {%- endif -%}
+    </p>
+
+    <div class="demo-countdown__timer" role="timer" aria-live="polite">
+      <div class="demo-countdown__unit">
+        <span class="demo-countdown__unit-value" data-unit="days">00</span>
+        <span class="demo-countdown__unit-label">{{ 'sections.demo_countdown.days' | t }}</span>
+      </div>
+      <div class="demo-countdown__unit">
+        <span class="demo-countdown__unit-value" data-unit="hours">00</span>
+        <span class="demo-countdown__unit-label">{{ 'sections.demo_countdown.hours' | t }}</span>
+      </div>
+      <div class="demo-countdown__unit">
+        <span class="demo-countdown__unit-value" data-unit="minutes">00</span>
+        <span class="demo-countdown__unit-label">{{ 'sections.demo_countdown.minutes' | t }}</span>
+      </div>
+      <div class="demo-countdown__unit">
+        <span class="demo-countdown__unit-value" data-unit="seconds">00</span>
+        <span class="demo-countdown__unit-label">{{ 'sections.demo_countdown.seconds' | t }}</span>
+      </div>
+    </div>
+
+    {%- if section.settings.button_label_en != blank -%}
+      <a href="{{ section.settings.button_link | default: '#' }}" class="button button--primary">
+        {%- if is_es and section.settings.button_label_es != blank -%}
+          {{ section.settings.button_label_es }}
+        {%- else -%}
+          {{ section.settings.button_label_en }}
+        {%- endif -%}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo: Countdown Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "Heading (English)",
+      "default": "Flash sale ends in"
+    },
+    {
+      "type": "text",
+      "id": "heading_es",
+      "label": "Heading (Spanish)",
+      "default": "La oferta termina en"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date (ISO format)",
+      "info": "Example: 2026-12-31T23:59:59",
+      "default": "2026-12-31T23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "button_label_en",
+      "label": "Button (English)",
+      "default": "Shop sale"
+    },
+    {
+      "type": "text",
+      "id": "button_label_es",
+      "label": "Button (Spanish)",
+      "default": "Ver oferta"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky banner",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Allow dismiss",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_end",
+      "label": "Hide when countdown ends",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 12
+    }
+  ],
+  "presets": [{ "name": "Demo: Countdown Banner" }]
+}
+{% endschema %}

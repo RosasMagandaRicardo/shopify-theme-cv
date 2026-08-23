@@ -376,6 +376,40 @@
       "min_error": "This item has a minimum of {{ min }}",
       "max_error": "This item has a maximum of {{ max }}",
       "step_error": "You can only add this item in increments of {{ step }}"
+    },
+    "section_docs": {
+      "use_cases": "Use cases",
+      "settings_guide": "Theme editor settings",
+      "default": "Default"
+    },
+    "section_catalog": {
+      "filter_all": "All",
+      "tag_marketing": "Marketing",
+      "tag_product": "Product",
+      "tag_interactive": "Interactive",
+      "tag_seo": "SEO",
+      "tag_conversion": "Conversion",
+      "view_demo": "View demo"
+    },
+    "portfolio_home": {
+      "view_catalog": "View section catalog",
+      "view_shop": "Browse shop",
+      "about_project": "About this project"
+    },
+    "portfolio_about": {
+      "view_github": "View on GitHub"
+    },
+    "demo_lookbook": {
+      "placeholder_product": "Select a product for this hotspot"
+    },
+    "demo_comparison": {
+      "feature": "Feature"
+    },
+    "demo_countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Min",
+      "seconds": "Sec"
     }
   },
   "localization": {

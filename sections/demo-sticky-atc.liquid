@@ -1,0 +1,137 @@
+{%- if template.name == 'product' and product -%}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+  {%- liquid
+    assign lang = localization.language.iso_code | default: 'en'
+    assign is_es = false
+    if lang == 'es'
+      assign is_es = true
+    endif
+    assign current_variant = product.selected_or_first_available_variant
+  -%}
+
+  <div
+    class="demo-sticky-atc color-{{ section.settings.color_scheme }} gradient"
+    data-sticky-atc
+    data-target="{{ section.settings.scroll_target }}"
+    hidden
+  >
+    <div class="demo-sticky-atc__inner page-width">
+      <div class="demo-sticky-atc__product">
+        {%- if product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 100
+            | image_tag: class: 'demo-sticky-atc__thumb', loading: 'lazy', alt: product.title
+          }}
+        {%- endif -%}
+        <div>
+          <p class="demo-sticky-atc__title">{{ product.title }}</p>
+          {% render 'price', product: product, use_variant: true, show_badges: false %}
+        </div>
+      </div>
+
+      {%- if section.settings.show_badges -%}
+        <div class="demo-sticky-atc__badges">
+          {%- if is_es and section.settings.badge_1_es != blank -%}
+            <span>{{ section.settings.badge_1_es }}</span>
+          {%- else -%}
+            <span>{{ section.settings.badge_1_en }}</span>
+          {%- endif -%}
+          {%- if is_es and section.settings.badge_2_es != blank -%}
+            <span>{{ section.settings.badge_2_es }}</span>
+          {%- else -%}
+            <span>{{ section.settings.badge_2_en }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <button type="button" class="button button--primary" data-sticky-atc-button>
+        {%- if current_variant.available -%}
+          {%- if is_es and section.settings.button_label_es != blank -%}
+            {{ section.settings.button_label_es }}
+          {%- else -%}
+            {{ section.settings.button_label_en }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelector('[data-sticky-atc]')?.removeAttribute('hidden');
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Demo: Sticky Add to Cart",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_target",
+      "label": "Scroll target selector",
+      "default": ".product__info-container",
+      "info": "Element to observe — bar shows when this scrolls out of view"
+    },
+    {
+      "type": "text",
+      "id": "button_label_en",
+      "label": "Button label (English)",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "button_label_es",
+      "label": "Button label (Spanish)",
+      "default": "Agregar al carrito"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show trust badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_1_en",
+      "label": "Badge 1 (English)",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_es",
+      "label": "Badge 1 (Spanish)",
+      "default": "Envío gratis"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_en",
+      "label": "Badge 2 (English)",
+      "default": "Secure checkout"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_es",
+      "label": "Badge 2 (Spanish)",
+      "default": "Pago seguro"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [{ "name": "Demo: Sticky Add to Cart" }]
+}
+{% endschema %}

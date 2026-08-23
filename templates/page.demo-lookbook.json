@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Hotspot blocks",
+            "name_es": "Blocks hotspot",
+            "description_en": "Add hotspot blocks with X/Y percentage positions and linked products.",
+            "description_es": "Añade blocks hotspot con posiciones X/Y en porcentaje y productos vinculados.",
+            "default_value": "3 hotspots"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Hotspots use percentage-based positioning for responsive scaling. Click opens inline popup with product info. Vanilla JS with click-outside dismiss.</p>",
+            "content_es": "<p>Hotspots con posicionamiento en porcentaje para escalar responsivamente. Click abre popup con info del producto. JS vanilla con cierre al click externo.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "t1"],
+      "settings": {
+        "badge": "Section 03",
+        "title_en": "Shoppable Lookbook",
+        "title_es": "Lookbook comprable",
+        "subtitle_en": "Interactive image with clickable hotspots linking to products.",
+        "subtitle_es": "Imagen interactiva con hotspots clicables vinculados a productos.",
+        "use_cases_en": "Fashion lookbooks | Room scenes | Bundle inspiration",
+        "use_cases_es": "Lookbooks de moda | Escenas de habitación | Inspiración de bundles",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-shoppable-lookbook",
+      "settings": {}
+    }
+  },
+  "order": ["docs", "demo"]
+}

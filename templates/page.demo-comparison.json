@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Column highlight",
+            "name_es": "Columna destacada",
+            "description_en": "Mark a column as highlighted to draw attention to a recommended plan.",
+            "description_es": "Marca una columna como destacada para resaltar un plan recomendado.",
+            "default_value": "Column 2"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Uses repeatable blocks for columns and feature rows. Supports yes/no/custom cell values. Horizontal scroll on mobile for wide tables.</p>",
+            "content_es": "<p>Usa blocks repetibles para columnas y filas. Soporta valores yes/no/custom. Scroll horizontal en mobile para tablas anchas.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "t1"],
+      "settings": {
+        "badge": "Section 04",
+        "title_en": "Comparison Table",
+        "title_es": "Tabla comparativa",
+        "subtitle_en": "Feature comparison table for plans, subscriptions, or B2B tiers.",
+        "subtitle_es": "Tabla comparativa de features para planes, suscripciones o tiers B2B.",
+        "use_cases_en": "Subscription plans | B2B pricing | Product tier comparison",
+        "use_cases_es": "Planes de suscripción | Pricing B2B | Comparación de tiers",
+        "layout": "side"
+      }
+    },
+    "demo": {
+      "type": "demo-comparison-table",
+      "settings": {}
+    }
+  },
+  "order": ["docs", "demo"]
+}

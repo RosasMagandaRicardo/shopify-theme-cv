@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "about": {
+      "type": "portfolio-about",
+      "settings": {
+        "github_url": "https://github.com/"
+      }
+    }
+  },
+  "order": ["about"]
+}

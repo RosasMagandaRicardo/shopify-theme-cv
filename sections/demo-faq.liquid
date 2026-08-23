@@ -1,0 +1,219 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'sections-demo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections-demo.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="demo-faq demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="demo-section__header">
+      <h2 class="demo-section__title h2">
+        {%- if is_es and section.settings.title_es != blank -%}
+          {{ section.settings.title_es }}
+        {%- else -%}
+          {{ section.settings.title_en }}
+        {%- endif -%}
+      </h2>
+    </div>
+
+    <div data-faq>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign question = block.settings.question_en
+          assign answer = block.settings.answer_en
+          if is_es and block.settings.question_es != blank
+            assign question = block.settings.question_es
+          endif
+          if is_es and block.settings.answer_es != blank
+            assign answer = block.settings.answer_es
+          endif
+        -%}
+        <div
+          class="demo-faq__item{% if section.settings.open_first and forloop.first %} is-open{% endif %}"
+          data-faq-item
+          {{ block.shopify_attributes }}
+        >
+          <button
+            type="button"
+            class="demo-faq__question"
+            data-faq-trigger
+            aria-expanded="{% if section.settings.open_first and forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span>{{ question }}</span>
+            <span class="demo-faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="demo-faq__answer" id="faq-answer-{{ block.id }}">
+            {{ answer }}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.enable_json_ld and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign q = block.settings.question_en
+            assign a = block.settings.answer_en | strip_html
+            if is_es and block.settings.question_es != blank
+              assign q = block.settings.question_es
+            endif
+            if is_es and block.settings.answer_es != blank
+              assign a = block.settings.answer_es | strip_html
+            endif
+          -%}
+          {
+            "@type": "Question",
+            "name": {{ q | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ a | json }}
+            }
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Demo: FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first item by default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_json_ld",
+      "label": "Enable FAQ JSON-LD structured data",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question_en",
+          "label": "Question (English)",
+          "default": "What is your return policy?"
+        },
+        {
+          "type": "text",
+          "id": "question_es",
+          "label": "Question (Spanish)",
+          "default": "¿Cuál es la política de devoluciones?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer_en",
+          "label": "Answer (English)",
+          "default": "<p>We offer 30-day returns on unused items in original packaging.</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "answer_es",
+          "label": "Answer (Spanish)",
+          "default": "<p>Ofrecemos devoluciones de 30 días en artículos sin usar con empaque original.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo: FAQ",
+      "blocks": [
+        { "type": "question" },
+        {
+          "type": "question",
+          "settings": {
+            "question_en": "Do you ship internationally?",
+            "question_es": "¿Envían internacionalmente?",
+            "answer_en": "<p>Yes, we ship to most countries worldwide.</p>",
+            "answer_es": "<p>Sí, enviamos a la mayoría de países.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question_en": "How do custom sections work?",
+            "question_es": "¿Cómo funcionan las secciones custom?",
+            "answer_en": "<p>Each section is configurable via the Shopify theme editor with rich JSON schemas.</p>",
+            "answer_es": "<p>Cada sección es configurable desde el theme editor de Shopify con schemas JSON.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Background image / video",
+            "name_es": "Imagen / video de fondo",
+            "description_en": "Pick a hero image or upload a background video. Video overrides the image when both are set.",
+            "description_es": "Elige imagen hero o sube video de fondo. El video tiene prioridad sobre la imagen.",
+            "default_value": "None"
+          }
+        },
+        "s2": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Section height",
+            "name_es": "Altura de sección",
+            "description_en": "Controls min-height: small (42rem), medium (56rem), large (72rem).",
+            "description_es": "Controla min-height: small (42rem), medium (56rem), large (72rem).",
+            "default_value": "medium"
+          }
+        },
+        "s3": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Overlay opacity",
+            "name_es": "Opacidad del overlay",
+            "description_en": "Gradient overlay over media for text readability (0–100%).",
+            "description_es": "Overlay gradiente sobre el media para legibilidad del texto (0–100%).",
+            "default_value": "40%"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Uses native HTML5 video with muted autoplay and playsinline for mobile. Respects prefers-reduced-motion by disabling autoplay animations elsewhere in the theme.</p>",
+            "content_es": "<p>Usa video HTML5 nativo con autoplay muted y playsinline para mobile. Respeta prefers-reduced-motion desactivando animaciones en otras partes del tema.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3", "t1"],
+      "settings": {
+        "badge": "Section 01",
+        "title_en": "Interactive Hero",
+        "title_es": "Hero interactivo",
+        "subtitle_en": "Full-width hero section with image or video background, gradient overlay, and dual CTAs.",
+        "subtitle_es": "Sección hero a ancho completo con imagen o video, overlay gradiente y CTAs duales.",
+        "use_cases_en": "Homepage hero | Collection landing | Campaign pages | Brand storytelling",
+        "use_cases_es": "Hero de homepage | Landing de colección | Páginas de campaña | Storytelling de marca",
+        "layout": "side",
+        "sticky_desktop": true
+      }
+    },
+    "demo": {
+      "type": "demo-hero",
+      "settings": {
+        "button_link": "shopify://collections/all",
+        "button_link_2": "shopify://pages/sections"
+      }
+    }
+  },
+  "order": ["docs", "demo"]
+}

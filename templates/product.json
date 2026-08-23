@@ -93,11 +93,18 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "sticky_atc": {
+      "type": "demo-sticky-atc",
+      "settings": {
+        "show_badges": true
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "sticky_atc"
   ]
 }
