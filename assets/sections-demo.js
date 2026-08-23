@@ -14,25 +14,47 @@
   }
 
   /* Catalog filters */
-  document.querySelectorAll('[data-catalog-filters]').forEach((container) => {
-    const buttons = container.querySelectorAll('[data-filter]');
-    const cards = container.closest('.section-catalog')?.querySelectorAll('[data-tags]') || [];
+  function initCatalogFilters(root = document) {
+    root.querySelectorAll('[data-catalog-filters]').forEach((container) => {
+      if (container.dataset.catalogFiltersInit === 'true') return;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      const section = container.closest('.section-catalog');
+      if (!section) return;
 
-        cards.forEach((card) => {
+      container.dataset.catalogFiltersInit = 'true';
+
+      container.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn || !container.contains(btn)) return;
+
+        const filter = (btn.dataset.filter || 'all').trim().toLowerCase();
+        container.querySelectorAll('[data-filter]').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+
+        section.querySelectorAll('.section-catalog__card[data-tags]').forEach((card) => {
           if (filter === 'all') {
             card.hidden = false;
+            card.classList.remove('is-filtered-out');
             return;
           }
-          const tags = (card.dataset.tags || '').split(',');
-          card.hidden = !tags.includes(filter);
+
+          const tags = (card.dataset.tags || '')
+            .split(',')
+            .map((tag) => tag.trim().toLowerCase())
+            .filter(Boolean);
+
+          const visible = tags.includes(filter);
+          card.hidden = !visible;
+          card.classList.toggle('is-filtered-out', !visible);
         });
       });
     });
+  }
+
+  initCatalogFilters();
+  document.addEventListener('shopify:section:load', (event) => {
+    initCatalogFilters(event.target);
   });
 
   /* Carousel navigation */

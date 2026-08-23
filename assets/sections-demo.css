@@ -185,6 +185,11 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.section-catalog__card[hidden],
+.section-catalog__card.is-filtered-out {
+  display: none !important;
+}
+
 .section-catalog__card:hover {
   transform: translateY(-0.2rem);
   box-shadow: 0 0.8rem 2.4rem rgba(var(--color-shadow), 0.12);
