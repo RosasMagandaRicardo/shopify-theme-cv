@@ -12,5 +12,23 @@
     "market": "international"
   },
   "parent": "page.demo-lookbook.json",
-  "sections": {}
+  "sections": {
+    "demo": {
+      "settings": {},
+      "blocks": {
+        "hotspot_tDqin": {
+          "type": "hotspot",
+          "disabled": false,
+          "settings": {
+            "product": "demo-notebook-08",
+            "position_x": 60,
+            "position_y": 68
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_tDqin"
+      ]
+    }
+  }
 }
