@@ -65,9 +65,9 @@
         "hotspot_3pjFcD": {
           "type": "hotspot",
           "settings": {
-            "product": "",
-            "position_x": 50,
-            "position_y": 50
+            "product": "demo-mug-04",
+            "position_x": 90,
+            "position_y": 26
           }
         }
       },
