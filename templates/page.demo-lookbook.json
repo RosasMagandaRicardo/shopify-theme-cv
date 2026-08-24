@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "docs": {
@@ -23,7 +32,10 @@
           }
         }
       },
-      "block_order": ["s1", "t1"],
+      "block_order": [
+        "s1",
+        "t1"
+      ],
       "settings": {
         "badge": "Section 03",
         "title_en": "Shoppable Lookbook",
@@ -32,13 +44,50 @@
         "subtitle_es": "Imagen interactiva con hotspots clicables vinculados a productos.",
         "use_cases_en": "Fashion lookbooks | Room scenes | Bundle inspiration",
         "use_cases_es": "Lookbooks de moda | Escenas de habitación | Inspiración de bundles",
-        "layout": "side"
+        "layout": "side",
+        "sticky_desktop": true,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "demo": {
       "type": "demo-shoppable-lookbook",
-      "settings": {}
+      "blocks": {
+        "hotspot_eckw4e": {
+          "type": "hotspot",
+          "settings": {
+            "product": "demo-notebook-08",
+            "position_x": 62,
+            "position_y": 66
+          }
+        },
+        "hotspot_3pjFcD": {
+          "type": "hotspot",
+          "settings": {
+            "product": "",
+            "position_x": 50,
+            "position_y": 50
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_eckw4e",
+        "hotspot_3pjFcD"
+      ],
+      "settings": {
+        "title_en": "Shop the look",
+        "title_es": "Compra el look",
+        "subtitle_en": "Click hotspots to explore products on the image.",
+        "subtitle_es": "Haz clic en los hotspots para explorar productos en la imagen.",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
-  "order": ["docs", "demo"]
+  "order": [
+    "docs",
+    "demo"
+  ]
 }
