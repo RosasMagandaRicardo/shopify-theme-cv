@@ -24,10 +24,20 @@
             "position_x": 60,
             "position_y": 68
           }
+        },
+        "hotspot_pebbE": {
+          "type": "hotspot",
+          "disabled": false,
+          "settings": {
+            "product": "demo-mug-04",
+            "position_x": 90,
+            "position_y": 28
+          }
         }
       },
       "block_order": [
-        "hotspot_tDqin"
+        "hotspot_tDqin",
+        "hotspot_pebbE"
       ]
     }
   }
