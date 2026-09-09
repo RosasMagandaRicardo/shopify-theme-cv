@@ -253,6 +253,25 @@
   inset: 0;
 }
 
+.demo-hero__media-asset {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-hero__video-toggle {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 2;
+  padding: 0.6rem 1.2rem;
+  font-size: 1.3rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
 .demo-hero__media img,
 .demo-hero__media video {
   width: 100%;
@@ -353,9 +372,14 @@
   border-radius: var(--demo-radius);
 }
 
-.demo-lookbook__hotspot {
+.demo-lookbook__hotspot-wrap {
   position: absolute;
   transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.demo-lookbook__hotspot {
+  position: relative;
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
@@ -378,7 +402,11 @@
 
 .demo-lookbook__popup {
   position: absolute;
+  left: 50%;
+  top: calc(100% + 0.8rem);
+  transform: translateX(-50%);
   z-index: 2;
+  line-height: 1.4;
   min-width: 22rem;
   max-width: 28rem;
   background: rgb(var(--color-background));
@@ -388,7 +416,7 @@
   display: none;
 }
 
-.demo-lookbook__popup.is-open {
+.demo-lookbook__popup.is-open:not([hidden]) {
   display: block;
 }
 
@@ -495,13 +523,12 @@
 }
 
 .demo-faq__answer {
-  display: none;
   padding: 0 0 1.6rem;
   line-height: 1.6;
 }
 
-.demo-faq__item.is-open .demo-faq__answer {
-  display: block;
+.demo-faq__answer[hidden] {
+  display: none;
 }
 
 .demo-faq__icon {

@@ -4,8 +4,6 @@
 (function () {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* Bilingual helper: reads data-en / data-es from element based on html lang */
   function localizedText(el) {
     const lang = document.documentElement.lang?.slice(0, 2) || 'en';
@@ -29,7 +27,9 @@
 
         const filter = (btn.dataset.filter || 'all').trim().toLowerCase();
         container.querySelectorAll('[data-filter]').forEach((b) => {
-          b.classList.toggle('is-active', b === btn);
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
 
         section.querySelectorAll('.section-catalog__card[data-tags]').forEach((card) => {
@@ -57,6 +57,20 @@
     initCatalogFilters(event.target);
   });
 
+  function animationsPaused() {
+    return (
+      document.documentElement.getAttribute('data-a11y-pause-animation') === 'true' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function pauseMedia(root = document) {
+    root.querySelectorAll('video').forEach((video) => {
+      video.pause();
+      video.removeAttribute('autoplay');
+    });
+  }
+
   /* Carousel navigation */
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('[data-carousel-track]');
@@ -65,48 +79,82 @@
     if (!track) return;
 
     const scrollAmount = () => track.clientWidth * 0.8;
+    let timer;
 
     prev?.addEventListener('click', () => {
-      track.scrollBy({ left: -scrollAmount(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      track.scrollBy({ left: -scrollAmount(), behavior: animationsPaused() ? 'auto' : 'smooth' });
     });
 
     next?.addEventListener('click', () => {
-      track.scrollBy({ left: scrollAmount(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      track.scrollBy({ left: scrollAmount(), behavior: animationsPaused() ? 'auto' : 'smooth' });
     });
 
-    if (carousel.dataset.autoplay === 'true' && !prefersReducedMotion) {
-      setInterval(() => {
+    function startAutoplay() {
+      stopAutoplay();
+      if (carousel.dataset.autoplay !== 'true' || animationsPaused()) return;
+      timer = setInterval(() => {
+        const behavior = animationsPaused() ? 'auto' : 'smooth';
         if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
+          track.scrollTo({ left: 0, behavior });
         } else {
-          track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+          track.scrollBy({ left: scrollAmount(), behavior });
         }
       }, 5000);
     }
+
+    function stopAutoplay() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+    carousel.addEventListener('focusin', stopAutoplay);
+    carousel.addEventListener('focusout', startAutoplay);
+    document.addEventListener('a11y:prefs-changed', startAutoplay);
+    startAutoplay();
   });
 
   /* Shoppable lookbook hotspots */
   document.querySelectorAll('[data-lookbook]').forEach((lookbook) => {
     const hotspots = lookbook.querySelectorAll('[data-hotspot]');
     let openPopup = null;
+    let openButton = null;
+
+    function closePopup() {
+      if (!openPopup) return;
+      openPopup.hidden = true;
+      openPopup.classList.remove('is-open');
+      openButton?.setAttribute('aria-expanded', 'false');
+      openPopup = null;
+      openButton = null;
+    }
 
     hotspots.forEach((hotspot) => {
       hotspot.addEventListener('click', (e) => {
         e.stopPropagation();
-        const popup = hotspot.querySelector('[data-hotspot-popup]');
-        if (openPopup && openPopup !== popup) {
-          openPopup.classList.remove('is-open');
+        const popup = hotspot.parentElement?.querySelector('[data-hotspot-popup]');
+        if (!popup) return;
+        if (openPopup === popup) {
+          closePopup();
+          return;
         }
-        popup?.classList.toggle('is-open');
-        openPopup = popup?.classList.contains('is-open') ? popup : null;
+        closePopup();
+        popup.hidden = false;
+        popup.classList.add('is-open');
+        hotspot.setAttribute('aria-expanded', 'true');
+        openPopup = popup;
+        openButton = hotspot;
       });
     });
 
-    document.addEventListener('click', () => {
-      if (openPopup) {
-        openPopup.classList.remove('is-open');
-        openPopup = null;
-      }
+    lookbook.querySelectorAll('[data-hotspot-popup]').forEach((popup) => {
+      popup.addEventListener('click', (event) => event.stopPropagation());
+    });
+
+    document.addEventListener('click', closePopup);
+    lookbook.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closePopup();
     });
   });
 
@@ -115,8 +163,10 @@
     faq.querySelectorAll('[data-faq-trigger]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const item = trigger.closest('[data-faq-item]');
+        const answer = item.querySelector('.demo-faq__answer');
         const expanded = item.classList.toggle('is-open');
         trigger.setAttribute('aria-expanded', expanded);
+        if (answer) answer.hidden = !expanded;
       });
     });
   });
@@ -135,6 +185,7 @@
     const hoursEl = el.querySelector('[data-unit="hours"]');
     const minsEl = el.querySelector('[data-unit="minutes"]');
     const secsEl = el.querySelector('[data-unit="seconds"]');
+    let timer;
 
     function tick() {
       const now = Date.now();
@@ -155,15 +206,29 @@
 
       if (endDate - now <= 0 && el.dataset.hideOnEnd === 'true') {
         el.hidden = true;
+        stop();
       }
     }
 
-    tick();
-    setInterval(tick, 1000);
+    function start() {
+      stop();
+      tick();
+      if (animationsPaused()) return;
+      timer = setInterval(tick, 1000);
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    start();
+    document.addEventListener('a11y:prefs-changed', start);
 
     el.querySelector('[data-countdown-dismiss]')?.addEventListener('click', () => {
       if (dismissKey) sessionStorage.setItem(dismissKey, '1');
       el.hidden = true;
+      stop();
     });
   });
 
@@ -190,17 +255,77 @@
 
   /* Testimonials autoplay */
   document.querySelectorAll('[data-testimonials]').forEach((section) => {
-    if (section.dataset.autoplay !== 'true' || prefersReducedMotion) return;
     const track = section.querySelector('[data-testimonials-track]');
     if (!track) return;
+    let timer;
 
-    setInterval(() => {
-      const amount = track.clientWidth * 0.5;
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: amount, behavior: 'smooth' });
-      }
-    }, 6000);
+    function start() {
+      stop();
+      if (section.dataset.autoplay !== 'true' || animationsPaused()) return;
+      timer = setInterval(() => {
+        const amount = track.clientWidth * 0.5;
+        const behavior = animationsPaused() ? 'auto' : 'smooth';
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+          track.scrollTo({ left: 0, behavior });
+        } else {
+          track.scrollBy({ left: amount, behavior });
+        }
+      }, 6000);
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    section.addEventListener('mouseenter', stop);
+    section.addEventListener('mouseleave', start);
+    section.addEventListener('focusin', stop);
+    section.addEventListener('focusout', start);
+    document.addEventListener('a11y:prefs-changed', start);
+    start();
   });
+
+  /* Hero background video pause */
+  document.querySelectorAll('[data-hero-video-toggle]').forEach((button) => {
+    const hero = button.closest('.demo-hero');
+    const video = hero?.querySelector('video');
+    if (!video) return;
+    const label = button.querySelector('[data-hero-video-label]');
+    const pauseLabel = button.dataset.pauseLabel || 'Pause';
+    const playLabel = button.dataset.playLabel || 'Play';
+
+    function setPlaying(playing) {
+      button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      if (label) label.textContent = playing ? pauseLabel : playLabel;
+    }
+
+    if (animationsPaused()) {
+      video.pause();
+      setPlaying(false);
+    }
+
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        setPlaying(true);
+      } else {
+        video.pause();
+        setPlaying(false);
+      }
+    });
+
+    document.addEventListener('a11y:prefs-changed', () => {
+      if (animationsPaused()) {
+        video.pause();
+        setPlaying(false);
+      }
+    });
+  });
+
+  document.addEventListener('a11y:prefs-changed', () => {
+    if (animationsPaused()) pauseMedia();
+  });
+
+  if (animationsPaused()) pauseMedia();
 })();

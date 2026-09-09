@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "docs": {
+      "type": "section-docs",
+      "blocks": {
+        "s1": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Enable toolbar",
+            "name_es": "Activar toolbar",
+            "description_en": "Theme settings → Accessibility toolbar. Turn off to hide the floating button store-wide.",
+            "description_es": "Ajustes del theme → Accessibility toolbar. Desactívala para ocultar el botón flotante.",
+            "default_value": "true"
+          }
+        },
+        "s2": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Position and color",
+            "name_es": "Posición y color",
+            "description_en": "Place the launch button in a corner and match brand color (Modify Menu equivalent).",
+            "description_es": "Coloca el botón en una esquina y alinea el color de marca (equivalente a Modify Menu).",
+            "default_value": "bottom-left / #005fcc"
+          }
+        },
+        "s3": {
+          "type": "setting_doc",
+          "settings": {
+            "name_en": "Visible features",
+            "name_es": "Features visibles",
+            "description_en": "Show or hide profiles and each visitor action (contrast, text, motion, fonts, dictionary, and more).",
+            "description_es": "Muestra u oculta perfiles y cada acción del visitante (contraste, texto, movimiento, fuentes, diccionario y más).",
+            "default_value": "all on"
+          }
+        },
+        "t1": {
+          "type": "tech_note",
+          "settings": {
+            "title_en": "Technical approach",
+            "title_es": "Enfoque técnico",
+            "content_en": "<p>Native Liquid snippet plus CSS variables on <code>html</code>. Preferences persist in localStorage. No UserWay overlay and no runtime ARIA patching. Screen reader TTS and voice navigation are intentionally omitted; use the browser or OS assistive technology. Checkout is not covered by this theme toolbar.</p>",
+            "content_es": "<p>Snippet Liquid nativo y variables CSS en <code>html</code>. Las preferencias se guardan en localStorage. Sin overlay de UserWay ni parches ARIA en runtime. TTS y navegación por voz se omiten a propósito; usa la tecnología de asistencia del sistema. Checkout no está cubierto por esta toolbar del theme.</p>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3", "t1"],
+      "settings": {
+        "badge": "Accessibility",
+        "title_en": "Native accessibility toolbar",
+        "title_es": "Toolbar de accesibilidad nativa",
+        "subtitle_en": "Visitor controls for contrast, text, spacing, motion, fonts, cursor, tooltips, page structure, saturation, dictionary, and 8 profiles.",
+        "subtitle_es": "Controles del visitante para contraste, texto, espaciado, movimiento, fuentes, cursor, tooltips, estructura, saturación, diccionario y 8 perfiles.",
+        "use_cases_en": "Inclusive storefront UX | WCAG 1.4 personalization | Portfolio a11y demo",
+        "use_cases_es": "UX inclusiva en storefront | Personalización WCAG 1.4 | Demo a11y de portfolio",
+        "layout": "side"
+      }
+    },
+    "hero": {
+      "type": "demo-hero",
+      "settings": {
+        "heading_en": "Try the floating button",
+        "heading_es": "Prueba el botón flotante",
+        "text_en": "Open the accessibility menu in the corner. Changes apply to this page immediately and persist in this browser.",
+        "text_es": "Abre el menú de accesibilidad en la esquina. Los cambios se aplican de inmediato y se guardan en este navegador.",
+        "button_label_en": "Accessibility statement",
+        "button_label_es": "Declaración de accesibilidad",
+        "button_link": "shopify://pages/accessibility"
+      }
+    }
+  },
+  "order": ["docs", "hero"]
+}

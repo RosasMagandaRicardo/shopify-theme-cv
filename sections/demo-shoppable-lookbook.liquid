@@ -56,17 +56,38 @@
       {%- endif -%}
 
       {%- for block in section.blocks -%}
-        {%- assign product = block.settings.product -%}
-        <button
-          type="button"
-          class="demo-lookbook__hotspot"
-          data-hotspot
+        {%- liquid
+          assign product = block.settings.product
+          if product != blank
+            assign hotspot_label = product.title
+          else
+            assign hotspot_label = 'sections.demo_lookbook.placeholder_product' | t
+          endif
+        -%}
+        <div
+          class="demo-lookbook__hotspot-wrap"
           style="left: {{ block.settings.position_x }}%; top: {{ block.settings.position_y }}%;"
-          aria-label="{{ product.title | default: 'Product hotspot' }}"
           {{ block.shopify_attributes }}
         >
-          +
-          <div class="demo-lookbook__popup" data-hotspot-popup role="dialog">
+          <button
+            type="button"
+            class="demo-lookbook__hotspot"
+            data-hotspot
+            aria-expanded="false"
+            aria-controls="LookbookPopup-{{ section.id }}-{{ block.id }}"
+            aria-label="{{ hotspot_label | escape }}"
+          >
+            <span aria-hidden="true">+</span>
+          </button>
+          <div
+            class="demo-lookbook__popup"
+            id="LookbookPopup-{{ section.id }}-{{ block.id }}"
+            data-hotspot-popup
+            role="dialog"
+            aria-modal="false"
+            aria-label="{{ hotspot_label | escape }}"
+            hidden
+          >
             {%- if product != blank -%}
               {%- if product.featured_image -%}
                 {{
@@ -75,7 +96,7 @@
                   | image_tag: loading: 'lazy', alt: product.title
                 }}
               {%- endif -%}
-              <p class="h4">{{ product.title }}</p>
+              <p class="h4" id="LookbookTitle-{{ section.id }}-{{ block.id }}">{{ product.title }}</p>
               {% render 'price', product: product, use_variant: true, show_badges: true %}
               <a href="{{ product.url }}" class="button button--primary button--small">
                 {{ 'products.product.view_full_details' | t }}
@@ -84,7 +105,7 @@
               <p>{{ 'sections.demo_lookbook.placeholder_product' | t }}</p>
             {%- endif -%}
           </div>
-        </button>
+        </div>
       {%- endfor -%}
     </div>
   </div>

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "statement": {
+      "type": "accessibility-statement",
+      "settings": {}
+    }
+  },
+  "order": ["statement"]
+}

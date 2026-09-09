@@ -1,0 +1,92 @@
+{%- liquid
+  assign lang = localization.language.iso_code | default: 'en'
+  assign is_es = false
+  if lang == 'es'
+    assign is_es = true
+  endif
+-%}
+
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="page-width page-width--narrow section-{{ section.id }}-padding rte">
+  <h1 class="main-page-title page-title h0">
+    {%- if is_es and section.settings.title_es != blank -%}
+      {{ section.settings.title_es }}
+    {%- else -%}
+      {{ section.settings.title_en }}
+    {%- endif -%}
+  </h1>
+
+  {%- if is_es and section.settings.body_es != blank -%}
+    {{ section.settings.body_es }}
+  {%- else -%}
+    {{ section.settings.body_en }}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Accessibility statement",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Title (English)",
+      "default": "Accessibility statement"
+    },
+    {
+      "type": "text",
+      "id": "title_es",
+      "label": "Title (Spanish)",
+      "default": "Declaración de accesibilidad"
+    },
+    {
+      "type": "richtext",
+      "id": "body_en",
+      "label": "Statement (English)",
+      "default": "<p>We aim to make this store usable for as many people as possible. The theme is built with semantic HTML, keyboard access, visible focus, and skip links. Visitors can open the accessibility toolbar to adjust contrast, text size, spacing, motion, fonts, and more.</p><p>Product and decorative images should include alternative text in Shopify Admin. Color schemes should meet WCAG 2.2 AA contrast for text and buttons.</p><p>This statement describes our approach. It is not a guarantee of ADA, EAA, or WCAG conformance. Checkout, customer accounts, emails, and third-party apps are separate surfaces and may need their own remediation.</p><p>If you find a barrier, contact the store owner using the contact page.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body_es",
+      "label": "Statement (Spanish)",
+      "default": "<p>Queremos que esta tienda sea usable para el mayor número de personas posible. El theme usa HTML semántico, teclado, foco visible y skip links. Los visitantes pueden abrir la toolbar de accesibilidad para ajustar contraste, tamaño de texto, espaciado, movimiento, fuentes y más.</p><p>Las imágenes de producto y del theme deben tener texto alternativo en el Admin de Shopify. Los color schemes deben cumplir contraste WCAG 2.2 AA en texto y botones.</p><p>Esta declaración describe nuestro enfoque. No es una garantía de conformidad ADA, EAA o WCAG. Checkout, cuentas de cliente, emails y apps de terceros son superficies aparte y pueden requerir remediación propia.</p><p>Si encuentras una barrera, contacta al dueño de la tienda desde la página de contacto.</p>"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

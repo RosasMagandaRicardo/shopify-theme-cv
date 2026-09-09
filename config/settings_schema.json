@@ -1453,6 +1453,135 @@
     ]
   },
   {
+    "name": "Accessibility toolbar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "a11y_toolbar_enable",
+        "label": "Enable accessibility toolbar",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "a11y_toolbar_position",
+        "label": "Button position",
+        "options": [
+          { "value": "bottom-left", "label": "Bottom left" },
+          { "value": "bottom-right", "label": "Bottom right" },
+          { "value": "top-left", "label": "Top left" },
+          { "value": "top-right", "label": "Top right" }
+        ],
+        "default": "bottom-left"
+      },
+      {
+        "type": "color",
+        "id": "a11y_toolbar_color",
+        "label": "Button color",
+        "default": "#005fcc"
+      },
+      {
+        "type": "header",
+        "content": "Visible features"
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_profiles",
+        "label": "Profiles",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_contrast",
+        "label": "Contrast+",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_smart_contrast",
+        "label": "Smart contrast",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_highlight_links",
+        "label": "Highlight links",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_bigger_text",
+        "label": "Bigger text",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_spacing",
+        "label": "Text spacing",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_pause_animation",
+        "label": "Pause animation",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_hide_images",
+        "label": "Hide images",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_fonts",
+        "label": "Readable fonts",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_cursor",
+        "label": "Cursor / reading mask / guide",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_tooltips",
+        "label": "Image tooltips",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_page_structure",
+        "label": "Page structure",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_line_height",
+        "label": "Line height",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_text_align",
+        "label": "Text align",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_saturation",
+        "label": "Saturation",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "a11y_show_dictionary",
+        "label": "Dictionary",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.customer_accounts.name",
     "settings": [
       {

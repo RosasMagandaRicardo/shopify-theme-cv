@@ -37,6 +37,9 @@
   class="demo-carousel demo-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient"
   data-carousel
   data-autoplay="{{ section.settings.autoplay }}"
+  role="region"
+  aria-roledescription="{{ 'general.slider.name' | t }}"
+  aria-label="{% if is_es and section.settings.title_es != blank %}{{ section.settings.title_es | escape }}{% else %}{{ section.settings.title_en | escape }}{% endif %}"
 >
   <div class="page-width">
     <div class="demo-section__header">

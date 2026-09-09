@@ -26,13 +26,13 @@
     <p class="section-docs__badge">{{ section.settings.badge }}</p>
   {%- endif -%}
 
-  <h2 class="section-docs__title">
+  <h1 class="section-docs__title">
     {%- if is_es and section.settings.title_es != blank -%}
       {{ section.settings.title_es }}
     {%- else -%}
       {{ section.settings.title_en | default: section.settings.title_es }}
     {%- endif -%}
-  </h2>
+  </h1>
 
   {%- if section.settings.subtitle_en != blank or section.settings.subtitle_es != blank -%}
     <p class="section-docs__subtitle">

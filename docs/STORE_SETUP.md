@@ -32,6 +32,8 @@ Create the following pages and assign the corresponding theme template:
 | `demo-testimonials` | Demo: Testimonials | `demo-testimonials` |
 | `demo-faq` | Demo: FAQ | `demo-faq` |
 | `demo-countdown` | Demo: Countdown | `demo-countdown` |
+| `demo-a11y` | Demo: Accessibility | `demo-a11y` |
+| `accessibility` | Accessibility statement | `accessibility` |
 
 ## 4. Configure navigation (Main menu)
 
@@ -54,11 +56,20 @@ About → /pages/about
 
 On the **Demo: Lookbook** page, open the theme editor and assign real products to each hotspot block.
 
-## 7. Sticky ATC demo
+## 7. Accessibility
+
+1. Create pages `demo-a11y` (template **demo-a11y**) and `accessibility` (template **accessibility**).
+2. Theme editor → **Theme settings → Accessibility toolbar**: leave enabled, pick corner and brand color, hide unused actions if needed.
+3. Add **Accessibility** to the footer menu (`/pages/accessibility`).
+4. Product media: every image needs **alt text** in Admin (Products → media). Empty alt is only for decorative theme images.
+5. Color schemes: keep body text and buttons at WCAG 2.2 AA against the background (roughly 4.5:1 for body, 3:1 for large text). Scheme-1 defaults are dark on light.
+6. Limits (checkout, customer accounts, TTS, legal/VPAT) are documented in [`docs/ACCESSIBILITY.md`](ACCESSIBILITY.md).
+
+## 8. Sticky ATC demo
 
 Visit any product page (e.g. `/products/demo-backpack-14`) and scroll past the buy box to see the sticky add-to-cart bar.
 
-## 8. Deploy
+## 9. Deploy
 
 ```bash
 shopify theme dev --store YOUR-STORE.myshopify.com

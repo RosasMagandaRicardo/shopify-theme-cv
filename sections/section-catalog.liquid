@@ -43,15 +43,15 @@
       {%- endif -%}
     </div>
 
-    <div class="section-catalog__filters" data-catalog-filters>
-      <button type="button" class="section-catalog__filter is-active" data-filter="all">
+    <div class="section-catalog__filters" data-catalog-filters role="group" aria-label="{{ 'sections.section_catalog.filter_all' | t }}">
+      <button type="button" class="section-catalog__filter is-active" data-filter="all" aria-pressed="true">
         {{ 'sections.section_catalog.filter_all' | t }}
       </button>
-      <button type="button" class="section-catalog__filter" data-filter="marketing">{{ 'sections.section_catalog.tag_marketing' | t }}</button>
-      <button type="button" class="section-catalog__filter" data-filter="product">{{ 'sections.section_catalog.tag_product' | t }}</button>
-      <button type="button" class="section-catalog__filter" data-filter="interactive">{{ 'sections.section_catalog.tag_interactive' | t }}</button>
-      <button type="button" class="section-catalog__filter" data-filter="seo">{{ 'sections.section_catalog.tag_seo' | t }}</button>
-      <button type="button" class="section-catalog__filter" data-filter="conversion">{{ 'sections.section_catalog.tag_conversion' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="marketing" aria-pressed="false">{{ 'sections.section_catalog.tag_marketing' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="product" aria-pressed="false">{{ 'sections.section_catalog.tag_product' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="interactive" aria-pressed="false">{{ 'sections.section_catalog.tag_interactive' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="seo" aria-pressed="false">{{ 'sections.section_catalog.tag_seo' | t }}</button>
+      <button type="button" class="section-catalog__filter" data-filter="conversion" aria-pressed="false">{{ 'sections.section_catalog.tag_conversion' | t }}</button>
     </div>
 
     <div class="section-catalog__grid">
@@ -293,6 +293,17 @@
             "description_es": "Barra en PDP que aparece al hacer scroll fuera del buy box.",
             "tags": "conversion,product",
             "demo_link": "/collections/all"
+          }
+        },
+        {
+          "type": "section_card",
+          "settings": {
+            "title_en": "Accessibility toolbar",
+            "title_es": "Toolbar de accesibilidad",
+            "description_en": "Native visitor preferences: contrast, text, motion, fonts, profiles.",
+            "description_es": "Preferencias nativas del visitante: contraste, texto, movimiento, fuentes, perfiles.",
+            "tags": "interactive",
+            "demo_link": "/pages/demo-a11y"
           }
         }
       ]

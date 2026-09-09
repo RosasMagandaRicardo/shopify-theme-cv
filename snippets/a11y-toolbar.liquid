@@ -1,0 +1,245 @@
+{% doc %}
+  Native accessibility toolbar. Render in head (`location: 'head'`) and body (`location: 'body'`).
+  @param {string} [location] - `head` for boot CSS/JS, `body` for the widget UI.
+  @example
+  {% render 'a11y-toolbar', location: 'head' %}
+  {% render 'a11y-toolbar', location: 'body' %}
+{% enddoc %}
+
+{%- if settings.a11y_toolbar_enable -%}
+  {%- if location == 'head' -%}
+    <style id="a11y-filter-style"></style>
+    <script>
+      (function () {
+        try {
+          var prefs = JSON.parse(localStorage.getItem('shopify-a11y-prefs') || '{}');
+          var html = document.documentElement;
+          if (prefs.contrast) html.setAttribute('data-a11y-contrast', prefs.contrast);
+          if (prefs.smartContrast) html.setAttribute('data-a11y-smart-contrast', 'true');
+          if (prefs.text) html.setAttribute('data-a11y-text', String(prefs.text));
+          if (prefs.spacing) html.setAttribute('data-a11y-spacing', prefs.spacing);
+          if (prefs.lineHeight) html.setAttribute('data-a11y-line-height', prefs.lineHeight);
+          if (prefs.align) html.setAttribute('data-a11y-align', prefs.align);
+          if (prefs.highlightLinks) html.setAttribute('data-a11y-highlight-links', 'true');
+          if (prefs.pauseAnimation) html.setAttribute('data-a11y-pause-animation', 'true');
+          if (prefs.hideImages) html.setAttribute('data-a11y-hide-images', 'true');
+          if (prefs.font) html.setAttribute('data-a11y-font', prefs.font);
+          if (prefs.cursor) html.setAttribute('data-a11y-cursor', prefs.cursor);
+          if (prefs.tooltips) html.setAttribute('data-a11y-tooltips', 'true');
+          if (prefs.saturation) html.setAttribute('data-a11y-saturation', prefs.saturation);
+          if (prefs.profile) html.setAttribute('data-a11y-profile', prefs.profile);
+          if (!Object.keys(prefs).length && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            html.setAttribute('data-a11y-pause-animation', 'true');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    {{ 'a11y-toolbar.css' | asset_url | stylesheet_tag }}
+  {%- else -%}
+    <div
+      class="a11y-toolbar-root a11y-toolbar-root--{{ settings.a11y_toolbar_position | default: 'bottom-left' }}"
+      data-a11y-toolbar
+      style="--a11y-toolbar-color: {{ settings.a11y_toolbar_color | default: '#005fcc' }};"
+    >
+      <button
+        type="button"
+        class="a11y-toolbar__launch"
+        data-a11y-open
+        aria-haspopup="dialog"
+        aria-controls="A11yToolbarDialog"
+        aria-label="{{ 'accessibility.toolbar.open' | t }}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="7" r="3"></circle>
+          <path d="M6 21v-2a6 6 0 0 1 12 0v2"></path>
+          <path d="M3 12h3M18 12h3M5.5 5.5l2 2M16.5 7.5l2-2" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        </svg>
+      </button>
+
+      <dialog class="a11y-toolbar__dialog" id="A11yToolbarDialog" data-a11y-dialog>
+        <div class="a11y-toolbar__header">
+          <h2 class="a11y-toolbar__title">{{ 'accessibility.toolbar.title' | t }}</h2>
+          <div class="a11y-toolbar__header-actions">
+            <button type="button" class="a11y-toolbar__icon-btn" data-a11y-reset>
+              {{ 'accessibility.toolbar.reset' | t }}
+            </button>
+            <button type="button" class="a11y-toolbar__icon-btn" data-a11y-close>
+              {{ 'accessibility.close' | t }}
+            </button>
+          </div>
+        </div>
+
+        <div class="a11y-toolbar__body">
+          {%- if settings.a11y_show_profiles -%}
+            <h3 class="a11y-toolbar__section-title">{{ 'accessibility.toolbar.profiles' | t }}</h3>
+            <div class="a11y-toolbar__grid">
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="motor">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_motor' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="blind">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_blind' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="dyslexia">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_dyslexia' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="color-blind">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_color_blind' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="cognitive">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_cognitive' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="adhd">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_adhd' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="visually-impaired">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_low_vision' | t }}</span>
+              </button>
+              <button type="button" class="a11y-toolbar__action" data-a11y-profile="seizure">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.profile_seizure' | t }}</span>
+              </button>
+            </div>
+          {%- endif -%}
+
+          <h3 class="a11y-toolbar__section-title">{{ 'accessibility.toolbar.adjustments' | t }}</h3>
+          <div class="a11y-toolbar__grid">
+            {%- if settings.a11y_show_contrast -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="contrast">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.contrast' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_smart_contrast -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="smartContrast">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.smart_contrast' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_highlight_links -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="highlightLinks">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.highlight_links' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_bigger_text -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="text">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.bigger_text' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_spacing -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="spacing">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.spacing' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_pause_animation -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="pauseAnimation">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.pause_animation' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_hide_images -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="hideImages">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.hide_images' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_fonts -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="font">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.fonts' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_cursor -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="cursor">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.cursor' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_tooltips -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="tooltips">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.tooltips' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_page_structure -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="pageStructure">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.page_structure' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_line_height -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="lineHeight">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.line_height' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_text_align -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="align">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.text_align' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_saturation -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="saturation">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.saturation' | t }}</span>
+                <span class="a11y-toolbar__action-state" data-a11y-state></span>
+              </button>
+            {%- endif -%}
+            {%- if settings.a11y_show_dictionary -%}
+              <button type="button" class="a11y-toolbar__action" data-a11y-action="dictionary">
+                <span class="a11y-toolbar__action-label">{{ 'accessibility.toolbar.dictionary' | t }}</span>
+                <span class="a11y-toolbar__action-state">Ctrl/Cmd + M</span>
+              </button>
+            {%- endif -%}
+          </div>
+
+          <div class="a11y-toolbar__structure" data-a11y-structure hidden></div>
+
+          {%- if settings.a11y_show_dictionary -%}
+            <div class="a11y-toolbar__dictionary" data-a11y-dictionary hidden>
+              <p class="a11y-toolbar__section-title">{{ 'accessibility.toolbar.dictionary' | t }}</p>
+              <div class="a11y-toolbar__dictionary-input">
+                <label class="visually-hidden" for="A11yDictionaryWord">{{ 'accessibility.toolbar.dictionary' | t }}</label>
+                <input id="A11yDictionaryWord" type="text" data-a11y-dictionary-input autocomplete="off">
+                <button type="button" class="button button--small" data-a11y-dictionary-lookup>
+                  {{ 'general.search.search' | t }}
+                </button>
+              </div>
+              <div class="a11y-toolbar__dictionary-result" data-a11y-dictionary-result></div>
+            </div>
+          {%- endif -%}
+        </div>
+      </dialog>
+    </div>
+
+    <script>
+      window.a11yToolbarStrings = {
+        on: {{ 'accessibility.toolbar.on' | t | json }},
+        off: {{ 'accessibility.toolbar.off' | t | json }},
+        invert: {{ 'accessibility.toolbar.invert' | t | json }},
+        dark: {{ 'accessibility.toolbar.dark' | t | json }},
+        light: {{ 'accessibility.toolbar.light' | t | json }},
+        spacing_light: {{ 'accessibility.toolbar.spacing_light' | t | json }},
+        spacing_moderate: {{ 'accessibility.toolbar.spacing_moderate' | t | json }},
+        spacing_heavy: {{ 'accessibility.toolbar.spacing_heavy' | t | json }},
+        dyslexia: {{ 'accessibility.toolbar.dyslexia' | t | json }},
+        legible: {{ 'accessibility.toolbar.legible' | t | json }},
+        big_cursor: {{ 'accessibility.toolbar.big_cursor' | t | json }},
+        reading_mask: {{ 'accessibility.toolbar.reading_mask' | t | json }},
+        reading_guide: {{ 'accessibility.toolbar.reading_guide' | t | json }},
+        saturation_low: {{ 'accessibility.toolbar.saturation_low' | t | json }},
+        saturation_high: {{ 'accessibility.toolbar.saturation_high' | t | json }},
+        desaturate: {{ 'accessibility.toolbar.desaturate' | t | json }},
+        align_left: {{ 'accessibility.toolbar.align_left' | t | json }},
+        align_center: {{ 'accessibility.toolbar.align_center' | t | json }},
+        align_right: {{ 'accessibility.toolbar.align_right' | t | json }},
+        align_justify: {{ 'accessibility.toolbar.align_justify' | t | json }},
+        page_structure: {{ 'accessibility.toolbar.page_structure' | t | json }},
+        loading: {{ 'accessibility.loading' | t | json }},
+        dictionary_empty: {{ 'accessibility.toolbar.dictionary_empty' | t | json }},
+      };
+    </script>
+    <script src="{{ 'a11y-toolbar.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+{%- endif -%}

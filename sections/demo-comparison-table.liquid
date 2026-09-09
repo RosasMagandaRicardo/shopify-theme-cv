@@ -72,9 +72,15 @@
                 {%- assign cell_value = feature.settings[value_key] -%}
                 <td class="{% if block.settings.highlight %}is-highlight{% endif %}">
                   {%- if cell_value == 'yes' -%}
-                    <span class="demo-comparison__check" aria-label="Yes">✓</span>
+                    <span class="demo-comparison__check">
+                      <span class="visually-hidden">{{ 'sections.demo_comparison.yes' | t }}</span>
+                      <span aria-hidden="true">✓</span>
+                    </span>
                   {%- elsif cell_value == 'no' -%}
-                    <span aria-label="No">—</span>
+                    <span>
+                      <span class="visually-hidden">{{ 'sections.demo_comparison.no' | t }}</span>
+                      <span aria-hidden="true">—</span>
+                    </span>
                   {%- else -%}
                     {{ feature.settings[custom_key] }}
                   {%- endif -%}

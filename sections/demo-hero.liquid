@@ -23,19 +23,40 @@
   id="DemoHero-{{ section.id }}"
   class="demo-hero demo-section {{ height_class }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient"
 >
-  <div class="demo-hero__media" aria-hidden="true">
+  <div class="demo-hero__media">
     {%- if section.settings.video != blank -%}
-      {{ section.settings.video | video_tag: autoplay: section.settings.autoplay, loop: true, muted: true, playsinline: true }}
+      <div class="demo-hero__media-asset" aria-hidden="true">
+        {{
+          section.settings.video
+          | video_tag: autoplay: section.settings.autoplay, loop: true, muted: true, playsinline: true
+        }}
+      </div>
+      {%- if section.settings.autoplay -%}
+        <button
+          type="button"
+          class="demo-hero__video-toggle"
+          data-hero-video-toggle
+          aria-pressed="true"
+          data-pause-label="{{ 'accessibility.pause_animations' | t | escape }}"
+          data-play-label="{{ 'accessibility.play_animations' | t | escape }}"
+        >
+          <span data-hero-video-label>{{ 'accessibility.pause_animations' | t }}</span>
+        </button>
+      {%- endif -%}
     {%- elsif section.settings.image != blank -%}
       {{
         section.settings.image
         | image_url: width: 3840
-        | image_tag: loading: 'eager', sizes: '100vw', widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+        | image_tag:
+          loading: 'eager',
+          sizes: '100vw',
+          widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+          alt: ''
       }}
     {%- else -%}
       {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {%- endif -%}
-    <div class="demo-hero__overlay"></div>
+    <div class="demo-hero__overlay" aria-hidden="true"></div>
   </div>
 
   <div class="demo-hero__content page-width">
