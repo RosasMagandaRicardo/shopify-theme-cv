@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "international"
+  },
+  "parent": "page.demo-lookbook.json",
+  "sections": {
+    "demo": {
+      "settings": {},
+      "blocks": {
+        "hotspot_tDqin": {
+          "type": "hotspot",
+          "disabled": false,
+          "settings": {
+            "product": "demo-notebook-08",
+            "position_x": 60,
+            "position_y": 68
+          }
+        },
+        "hotspot_pebbE": {
+          "type": "hotspot",
+          "disabled": false,
+          "settings": {
+            "product": "demo-mug-04",
+            "position_x": 90,
+            "position_y": 28
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_tDqin",
+        "hotspot_pebbE"
+      ]
+    }
+  }
+}
