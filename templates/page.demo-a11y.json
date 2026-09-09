@@ -38,8 +38,8 @@
           "settings": {
             "title_en": "Technical approach",
             "title_es": "Enfoque técnico",
-            "content_en": "<p>Native Liquid snippet plus CSS variables on <code>html</code>. Preferences persist in localStorage. No UserWay overlay and no runtime ARIA patching. Screen reader TTS and voice navigation are intentionally omitted; use the browser or OS assistive technology. Checkout is not covered by this theme toolbar.</p>",
-            "content_es": "<p>Snippet Liquid nativo y variables CSS en <code>html</code>. Las preferencias se guardan en localStorage. Sin overlay de UserWay ni parches ARIA en runtime. TTS y navegación por voz se omiten a propósito; usa la tecnología de asistencia del sistema. Checkout no está cubierto por esta toolbar del theme.</p>"
+            "content_en": "<p>Native Liquid snippet plus CSS variables on the page root. Preferences persist in the browser. No UserWay overlay and no runtime ARIA patching. Screen reader TTS and voice navigation are omitted; use the browser or OS assistive technology. Checkout is not covered by this theme toolbar.</p>",
+            "content_es": "<p>Snippet Liquid nativo y variables CSS en la raiz de la pagina. Las preferencias se guardan en el navegador. Sin overlay de UserWay ni parches ARIA en runtime. TTS y navegacion por voz se omiten; usa la tecnologia de asistencia del sistema. Checkout no esta cubierto por esta toolbar del theme.</p>"
           }
         }
       },
@@ -64,7 +64,7 @@
         "text_es": "Abre el menú de accesibilidad en la esquina. Los cambios se aplican de inmediato y se guardan en este navegador.",
         "button_label_en": "Accessibility statement",
         "button_label_es": "Declaración de accesibilidad",
-        "button_link": "shopify://pages/accessibility"
+        "button_link": "shopify://pages/sections"
       }
     }
   },
